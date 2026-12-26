@@ -1,0 +1,14 @@
+# Core offline pipeline, evaluation, and simulation
+pandas>=2.0.0
+numpy>=1.24.0
+pyarrow>=12.0.0
+scikit-learn>=1.3.0
+joblib>=1.3.0
+scipy>=1.11.0
+matplotlib>=3.7.0
+requests>=2.31.0
+
+# Optional: experimental FastAPI server (src/api.py) and Streamlit dashboard (src/app.py)
+fastapi>=0.110.0
+uvicorn>=0.29.0
+streamlit>=1.32.0

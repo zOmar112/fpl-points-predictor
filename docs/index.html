@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FPL Points Predictor — Forward Test Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <h1>FPL Points Predictor</h1>
+        <p class="subtitle">Time-aware ML forward test &amp; prediction ledger</p>
+      </div>
+      <div class="meta-pills">
+        <span id="meta-gw" class="pill pill-accent">Target GW: —</span>
+        <span id="meta-dryrun" class="pill pill-warn hidden">DRY RUN PREVIEW</span>
+        <span id="meta-countdown" class="pill">Deadline: —</span>
+        <span id="meta-updated" class="pill pill-muted">Updated: —</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="honesty-banner" role="note">
+    <div class="container">
+      <strong>Note:</strong> Statistical estimates. Weekly points are mostly noise; best possible R&sup2; is about 0.15. Not financial or betting advice. Paper-team results are not linked to any real account.
+    </div>
+  </div>
+
+  <nav class="tab-nav" aria-label="Dashboard sections">
+    <div class="container tab-list" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="next-gw">Next GW Predictions</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="accuracy">Live Accuracy</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="playalong">Play Along</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="about">About</button>
+    </div>
+  </nav>
+
+  <main class="container main-content">
+    <!-- TAB 1: NEXT GW PREDICTIONS -->
+    <section id="tab-next-gw" class="tab-panel active" role="tabpanel">
+      <div id="next-gw-empty" class="empty-card hidden">
+        <h2>No next-gameweek predictions yet</h2>
+        <p>Run <code>python src/ledger.py record</code> and <code>python src/export_site_data.py</code> before the next deadline to populate predictions.</p>
+      </div>
+
+      <div id="next-gw-content">
+        <div class="section-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2>Best Valid XI (by Expected Points)</h2>
+              <span id="xi-meta" class="muted"></span>
+            </div>
+            <div id="pitch-container" class="pitch"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Top 15 Overall</h2>
+              <span class="muted">Expected points</span>
+            </div>
+            <ol id="top15-list" class="top15-list"></ol>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Top 5 by Position</h2>
+          </div>
+          <div id="top-by-pos-grid" class="pos-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>All Candidate Players (&gt; 0.5 xPts)</h2>
+            <span id="table-count" class="muted"></span>
+          </div>
+          <div class="filter-bar">
+            <input id="filter-search" type="search" placeholder="Search player or team..." aria-label="Search player or team" />
+            <select id="filter-pos" aria-label="Filter by position">
+              <option value="ALL">All positions</option>
+              <option value="GK">GK</option>
+              <option value="DEF">DEF</option>
+              <option value="MID">MID</option>
+              <option value="FWD">FWD</option>
+            </select>
+            <select id="filter-team" aria-label="Filter by team">
+              <option value="ALL">All teams</option>
+            </select>
+            <label class="price-filter">
+              Max £m
+              <input id="filter-price" type="number" min="3.5" max="16.5" step="0.5" value="16.5" />
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table id="players-table" class="data-table">
+              <thead>
+                <tr>
+                  <th data-sort="name">Player</th>
+                  <th data-sort="team">Team</th>
+                  <th data-sort="position">Pos</th>
+                  <th data-sort="fixtures">Fixture</th>
+                  <th data-sort="price" class="num">Price</th>
+                  <th data-sort="expected_points" class="num sort-desc">xPts</th>
+                  <th data-sort="expected_minutes" class="num">xMin</th>
+                  <th data-sort="last5_baseline" class="num">Last5</th>
+                  <th>Avail.</th>
+                </tr>
+              </thead>
+              <tbody id="players-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LIVE ACCURACY -->
+    <section id="tab-accuracy" class="tab-panel" role="tabpanel">
+      <div id="accuracy-empty" class="empty-card hidden">
+        <h2>Live Forward Accuracy — No Scored Gameweeks Yet</h2>
+        <p id="accuracy-empty-msg">not enough gameweeks yet</p>
+        <p class="muted">After a recorded gameweek finishes, run <code>python src/ledger.py score --gw N</code>, <code>python src/ledger.py summary</code>, and <code>python src/export_site_data.py</code>.</p>
+      </div>
+
+      <div id="accuracy-content" class="hidden">
+        <div class="card">
+          <div class="card-head">
+            <h2>Per-GW RMSE: Model vs Last-5 Baseline (Active Rows, minutes &gt; 0)</h2>
+            <span id="accuracy-ci-pill" class="pill"></span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="accuracy-rmse-chart"></canvas>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Cumulative Forward Accuracy Summary</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Metric (Active Rows)</th>
+                  <th class="num">Model</th>
+                  <th class="num">Last-5 Baseline</th>
+                </tr>
+              </thead>
+              <tbody id="accuracy-summary-tbody"></tbody>
+            </table>
+          </div>
+          <p id="accuracy-ci-note" class="muted note-below"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Per-Gameweek Breakdown</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="num">GW</th>
+                  <th class="num">Active N</th>
+                  <th class="num">Model RMSE</th>
+                  <th class="num">Last5 RMSE</th>
+                  <th class="num">Model Spearman</th>
+                  <th class="num">Last5 Spearman</th>
+                  <th class="num">Model P@10 (5+)</th>
+                  <th class="num">Last5 P@10 (5+)</th>
+                  <th class="num">Model Top15 Avg</th>
+                  <th class="num">Last5 Top15 Avg</th>
+                </tr>
+              </thead>
+              <tbody id="accuracy-pergw-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PLAY ALONG -->
+    <section id="tab-playalong" class="tab-panel" role="tabpanel">
+      <div class="notice-strip">
+        <strong>Paper Team Only:</strong> Not linked to any real FPL account. Decisions are logged before deadlines in <code>results/live_log/</code>. Few gameweeks = mostly noise.
+      </div>
+
+      <div id="playalong-empty" class="empty-card hidden">
+        <h2>Play Along — No Data Yet</h2>
+        <p>No settled gameweeks or logged decisions yet. Run <code>python src/play_live.py init</code> and <code>decide</code> before the next deadline.</p>
+      </div>
+
+      <div id="playalong-content" class="hidden">
+        <div id="playalong-chart-card" class="card hidden">
+          <div class="card-head">
+            <h2>Cumulative Net Points (Model vs Shadows vs FPL Average)</h2>
+            <span id="playalong-ci" class="muted"></span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="playalong-cum-chart"></canvas>
+          </div>
+        </div>
+
+        <div id="playalong-table-card" class="card hidden">
+          <div class="card-head">
+            <h2>Settled Gameweeks</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th class="num">GW</th>
+                  <th class="num">Model</th>
+                  <th class="num">Model Cum</th>
+                  <th class="num">Hits</th>
+                  <th class="num">Cap (2x)</th>
+                  <th class="num">FPL Avg</th>
+                  <th class="num">Last5</th>
+                  <th class="num">Last5 Cum</th>
+                  <th class="num">NoTr</th>
+                  <th class="num">NoTr Cum</th>
+                </tr>
+              </thead>
+              <tbody id="playalong-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="playalong-decision-card" class="card hidden">
+          <div class="card-head">
+            <h2 id="playalong-dec-title">Latest Logged Decision</h2>
+            <span id="playalong-dec-meta" class="muted"></span>
+          </div>
+          <p id="playalong-dec-reason"></p>
+          <div id="playalong-transfers" class="transfers-grid"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th>Pos</th>
+                  <th>Player</th>
+                  <th>Team</th>
+                  <th class="num">Price</th>
+                  <th class="num">xPts</th>
+                </tr>
+              </thead>
+              <tbody id="playalong-xi-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ABOUT -->
+    <section id="tab-about" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <h2>Method (8 Lines)</h2>
+        <ol class="method-list">
+          <li>Historical FPL match data (2021-22 to 2025-26) is loaded strictly in chronological <code>kickoff_time</code> order with zero same-match leakage.</li>
+          <li>Pre-deadline features use <code>shift(1)</code> rolling windows over past player matches and opponent rolling goals scored/conceded.</li>
+          <li>A 3-class <code>HistGradientBoostingClassifier</code> predicts minutes probabilities (<code>0</code>, <code>1-59</code>, <code>60+</code>) and expected minutes.</li>
+          <li>Per-position <code>HistGradientBoosting</code> models predict goals/90, assists/90, clean-sheet probability given 60+ minutes, and residual other points/90.</li>
+          <li>A direct classifier predicts 2025-26+ defensive contribution points (threshold 10 for DEF, 12 for MID/FWD).</li>
+          <li>Event predictions are converted via official FPL scoring rules and summed across double-gameweek fixtures without summing probabilities.</li>
+          <li>Play-along paper squads use <code>scipy.optimize.milp</code> under £100m budget, 2/5/5/3 positions, max 3/club, selling-price, and 1-GW transfer rules.</li>
+          <li>Every live prediction and paper-team decision is logged to git before the GW deadline and scored afterward for an honest forward test.</li>
+        </ol>
+      </div>
+
+      <div class="card">
+        <h2>Offline Backtest Headline Numbers (2022-23 to 2025-26, 151 GWs)</h2>
+        <p class="muted">Copied directly from <code>results/results.md</code>, <code>results/simulation_multiseason.md</code>, and <code>results/captain_analysis.md</code>.</p>
+        <div id="about-backtest-tables"></div>
+      </div>
+
+      <div class="card">
+        <h2>Limitations &amp; Links</h2>
+        <ul class="bullet-list">
+          <li>Weekly FPL outcomes are dominated by variance; even well-calibrated models achieve modest R&sup2; (~0.15 ceiling).</li>
+          <li>In 4-season backtests, overall simulated points vs. a simple last-5 baseline had a 95% CI spanning zero (<code>[-2.510, +3.477]</code> pts/GW), and captaincy was significantly worse (<code>-3.205</code> pts/GW, 95% CI <code>[-5.298, -1.112]</code>).</li>
+          <li>Simulation uses a 1-GW horizon, no chips, and historical dataset prices (Assumption A1); live availability scaling and DGW splitting are untested approximations.</li>
+          <li>Defensive contribution is trained on a single historical season (2025-26).</li>
+        </ul>
+        <div class="repo-links">
+          <a href="https://github.com/zOmar112/fpl-points-predictor" target="_blank" rel="noopener">GitHub Repository</a>
+          <a href="https://github.com/zOmar112/fpl-points-predictor/blob/main/results/results.md" target="_blank" rel="noopener">results/results.md</a>
+          <a href="https://github.com/zOmar112/fpl-points-predictor/blob/main/results/minutes_results.md" target="_blank" rel="noopener">results/minutes_results.md</a>
+          <a href="https://github.com/zOmar112/fpl-points-predictor/blob/main/results/simulation_multiseason.md" target="_blank" rel="noopener">results/simulation_multiseason.md</a>
+          <a href="https://github.com/zOmar112/fpl-points-predictor/blob/main/results/captain_analysis.md" target="_blank" rel="noopener">results/captain_analysis.md</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-commit">Commit: —</span>
+      <span id="footer-cutoff">Data cutoff: —</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,113 @@
+name: Weekly FPL Automation
+
+on:
+  schedule:
+    # Run every 2 hours (offset from :00 to reduce top-of-hour GitHub Actions queue delay)
+    - cron: "17 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fpl-weekly-automation
+  cancel-in-progress: false
+
+jobs:
+  weekly-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: "pip"
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Detect latest finished gameweek for cache keys
+        id: gw
+        run: |
+          LATEST_GW=$(python - <<'PY'
+          import json, urllib.request
+          try:
+              req = urllib.request.Request(
+                  "https://fantasy.premierleague.com/api/bootstrap-static/",
+                  headers={"User-Agent": "fpl-points-predictor/0.1 (github-actions-cache-key)"},
+              )
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  data = json.loads(resp.read().decode("utf-8"))
+              print(max((int(e["id"]) for e in data.get("events", []) if e.get("finished")), default=0))
+          except Exception:
+              print(0)
+          PY
+          )
+          echo "latest_finished_gw=${LATEST_GW}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache historical raw data (data/raw)
+        uses: actions/cache@v4
+        with:
+          path: data/raw
+          key: fpl-raw-data-${{ hashFiles('src/download_data.py') }}
+
+      - name: Download historical data (skips existing files)
+        run: python src/download_data.py
+
+      - name: Cache live API data (data/live_cache)
+        uses: actions/cache@v4
+        with:
+          path: data/live_cache
+          key: fpl-live-cache-gw${{ steps.gw.outputs.latest_finished_gw }}-${{ github.run_id }}
+          restore-keys: |
+            fpl-live-cache-gw${{ steps.gw.outputs.latest_finished_gw }}-
+            fpl-live-cache-
+
+      - name: Cache trained live models (models/live)
+        uses: actions/cache@v4
+        with:
+          path: models/live
+          key: live-models-gw${{ steps.gw.outputs.latest_finished_gw }}-${{ hashFiles('requirements.txt') }}
+
+      - name: Run weekly orchestrator
+        id: weekly
+        run: python src/auto_weekly.py
+
+      - name: Commit and push updated outputs
+        env:
+          TARGET_GW: ${{ steps.weekly.outputs.gw }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # Stage only tracked output directories if they exist
+          PATHS_TO_ADD=()
+          for dir in docs/data live_state results/live_log; do
+            if [ -e "$dir" ]; then
+              PATHS_TO_ADD+=("$dir")
+            fi
+          done
+
+          if [ ${#PATHS_TO_ADD[@]} -eq 0 ]; then
+            echo "No target output directories exist; nothing to commit."
+            exit 0
+          fi
+
+          git add -- "${PATHS_TO_ADD[@]}"
+
+          if git diff --cached --quiet; then
+            echo "No changes under docs/data, live_state, or results/live_log; nothing to commit."
+            exit 0
+          fi
+
+          GW_LABEL="${TARGET_GW:-unknown}"
+          git commit -m "auto: weekly update GW ${GW_LABEL}"
+          git push

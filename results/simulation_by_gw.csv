@@ -1,0 +1,39 @@
+gameweek,model_points_gross,model_hits,model_points_net,model_cum_points,model_transfers,model_captain,model_captain_raw_pts,last5_points_gross,last5_hits,last5_points_net,last5_cum_points,last5_transfers,last5_captain,last5_captain_raw_pts,diff_model_minus_last5
+1,55.0,0,55.0,55.0,0,jarrod bowen,2.0,53.0,0,53.0,53.0,0,jarrod bowen,2.0,2.0
+2,36.0,0,36.0,91.0,1,jarrod bowen,2.0,47.0,8,39.0,92.0,3,daniel ballard,1.0,-3.0
+3,60.0,0,60.0,151.0,1,dean henderson,7.0,34.0,0,34.0,126.0,1,hugo ekitike,2.0,26.0
+4,37.0,0,37.0,188.0,1,jarrod bowen,2.0,54.0,0,54.0,180.0,1,marc cucurella saseta,1.0,-17.0
+5,56.0,0,56.0,244.0,1,jarrod bowen,9.0,57.0,0,57.0,237.0,1,antoine semenyo,5.0,-1.0
+6,32.0,0,32.0,276.0,1,mohammed kudus,2.0,58.0,0,58.0,295.0,1,erling haaland,16.0,-26.0
+7,56.0,0,56.0,332.0,1,jarrod bowen,2.0,79.0,8,71.0,366.0,3,erling haaland,8.0,-15.0
+8,50.0,0,50.0,382.0,1,jarrod bowen,2.0,61.0,0,61.0,427.0,1,erling haaland,13.0,-11.0
+9,77.0,0,77.0,459.0,1,junior kroupi,12.0,60.0,4,56.0,483.0,2,junior kroupi,12.0,21.0
+10,53.0,0,53.0,512.0,1,dean henderson,6.0,74.0,0,74.0,557.0,1,erling haaland,13.0,-21.0
+11,41.0,0,41.0,553.0,1,danny welbeck,2.0,22.0,0,22.0,579.0,1,gabriel dos santos magalhaes,1.0,19.0
+12,40.0,0,40.0,593.0,1,gabriel dos santos magalhaes,1.0,35.0,0,35.0,614.0,1,gabriel dos santos magalhaes,2.0,5.0
+13,48.0,0,48.0,641.0,1,kiernan dewsbury-hall,7.0,25.0,4,21.0,635.0,2,pedro lomba neto,2.0,27.0
+14,30.0,0,30.0,671.0,1,ryan sessegnon,2.0,68.0,0,68.0,703.0,1,igor thiago nascimento rodrigues,1.0,-38.0
+15,87.0,0,87.0,758.0,1,jarrod bowen,9.0,64.0,4,60.0,763.0,2,daniel munoz,12.0,27.0
+16,44.0,0,44.0,802.0,1,igor thiago nascimento rodrigues,2.0,54.0,0,54.0,817.0,1,phil foden,11.0,-10.0
+17,31.0,0,31.0,833.0,1,phil foden,3.0,49.0,4,45.0,862.0,2,phil foden,3.0,-14.0
+18,46.0,0,46.0,879.0,1,bukayo saka,7.0,34.0,0,34.0,896.0,1,phil foden,2.0,12.0
+19,42.0,4,38.0,917.0,2,hugo ekitike,2.0,41.0,0,41.0,937.0,1,erling haaland,2.0,-3.0
+20,49.0,0,49.0,966.0,1,jarrod bowen,4.0,41.0,8,33.0,970.0,3,hugo ekitike,1.0,16.0
+21,68.0,4,64.0,1030.0,2,erling haaland,6.0,53.0,0,53.0,1023.0,1,morgan rogers,3.0,11.0
+22,27.0,0,27.0,1057.0,1,erling haaland,2.0,31.0,4,27.0,1050.0,2,nathan collins,1.0,0.0
+23,46.0,0,46.0,1103.0,1,erling haaland,1.0,50.0,8,42.0,1092.0,3,patrick dorgu,8.0,4.0
+24,42.0,0,42.0,1145.0,1,ollie watkins,2.0,37.0,0,37.0,1129.0,1,gabriel dos santos magalhaes,8.0,5.0
+25,70.0,0,70.0,1215.0,1,erling haaland,11.0,60.0,0,60.0,1189.0,1,florian wirtz,2.0,10.0
+26,63.0,0,63.0,1278.0,1,declan rice,14.0,38.0,4,34.0,1223.0,2,gabriel dos santos magalhaes,7.0,29.0
+27,67.0,0,67.0,1345.0,1,joao pedro junqueira de jesus,7.0,39.0,4,35.0,1258.0,2,joao pedro junqueira de jesus,7.0,32.0
+28,51.0,0,51.0,1396.0,1,martin dubravka,0.0,52.0,0,52.0,1310.0,1,joao pedro junqueira de jesus,2.0,-1.0
+29,58.0,0,58.0,1454.0,1,jarrod bowen,4.0,59.0,0,59.0,1369.0,1,nico o'reilly,1.0,-1.0
+30,40.0,0,40.0,1494.0,1,joao pedro junqueira de jesus,2.0,30.0,0,30.0,1399.0,1,joao pedro junqueira de jesus,2.0,10.0
+31,49.0,4,45.0,1539.0,2,jarrod bowen,2.0,44.0,8,36.0,1435.0,3,joao pedro junqueira de jesus,2.0,9.0
+32,69.0,0,69.0,1608.0,1,jarrod bowen,14.0,52.0,0,52.0,1487.0,1,bruno borges fernandes,4.0,17.0
+33,69.0,8,61.0,1669.0,3,antoine semenyo,5.0,89.0,8,81.0,1568.0,3,adrien truffert,13.0,-20.0
+34,50.0,8,42.0,1711.0,3,bruno borges fernandes,5.0,27.0,8,19.0,1587.0,3,konstantinos mavropanos,4.0,23.0
+35,60.0,0,60.0,1771.0,1,morgan gibbs-white,4.0,27.0,0,27.0,1614.0,1,konstantinos mavropanos,-1.0,33.0
+36,67.0,0,67.0,1838.0,1,jeremy doku,12.0,78.0,8,70.0,1684.0,3,jeremy doku,12.0,-3.0
+37,49.0,0,49.0,1887.0,1,bruno borges fernandes,9.0,49.0,0,49.0,1733.0,1,noah okafor,7.0,0.0
+38,53.0,0,53.0,1940.0,1,ethan ampadu,3.0,78.0,0,78.0,1811.0,1,morgan gibbs-white,9.0,-25.0

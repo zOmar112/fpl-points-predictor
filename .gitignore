@@ -1,0 +1,25 @@
+# Raw and large generated data artifacts (keep data/player_aliases.csv committed)
+data/raw/
+data/*.parquet
+data/live_cache/
+data/snapshots/
+
+# Locally persisted live models and cache metadata (recreated automatically)
+models/live/
+
+# Python, caches, notebooks, and virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Keep simulation, evaluation, forward-test logs/state, and Pages data committed
+!results/*.md
+!results/*.csv
+!results/*.png
+!results/live_log/*.json
+!results/live_log/*.csv
+!live_state/*.json
+!docs/data/*.json

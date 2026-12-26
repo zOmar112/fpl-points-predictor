@@ -1,0 +1,103 @@
+{
+  "generated_at": "2026-12-26T18:46:55.451386+00:00",
+  "live": {
+    "has_data": false,
+    "n_gws": 0,
+    "n_active_rows": 0,
+    "per_gw": [],
+    "cumulative": null,
+    "bootstrap_ci": null,
+    "status_message": "not enough gameweeks yet"
+  },
+  "backtest_headline": {
+    "seasons": [
+      "2022-23",
+      "2023-24",
+      "2024-25",
+      "2025-26"
+    ],
+    "total_gameweeks": 151,
+    "active_rows": {
+      "n": 60247,
+      "full_pipeline_rmse": 2.6503,
+      "full_pipeline_mae": 1.7667,
+      "last5_rmse": 2.8255,
+      "last5_mae": 1.8801,
+      "no_minutes_rmse": 2.757,
+      "no_minutes_mae": 1.921,
+      "rmse_diff_full_minus_last5": -0.1752,
+      "rmse_diff_ci_95": [
+        -0.1915,
+        -0.1574
+      ],
+      "rmse_diff_full_minus_no_minutes": -0.1067,
+      "rmse_diff_no_minutes_ci_95": [
+        -0.1155,
+        -0.0983
+      ],
+      "spearman_60plus_full": 0.2056,
+      "spearman_60plus_last5": 0.18,
+      "precision_at_10_full": 0.1318,
+      "precision_at_10_last5": 0.1252
+    },
+    "simulation_4_seasons": {
+      "seasons_won_model_vs_last5": "3 / 4",
+      "pooled_total_diff": 64.0,
+      "pooled_mean_diff_per_gw": 0.424,
+      "pooled_ci_95_per_gw": [
+        -2.51,
+        3.477
+      ],
+      "captain_2x_diff_per_gw": -3.205,
+      "captain_2x_total_diff": -484.0,
+      "captain_2x_ci_95_per_gw": [
+        -5.298,
+        -1.112
+      ],
+      "captain_holdout_r1_vs_r0_2x_per_gw": 0.132,
+      "captain_holdout_r1_vs_r0_2x_ci_95": [
+        -2.211,
+        2.526
+      ],
+      "captain_holdout_r1_vs_r0_net_total": 5.0,
+      "per_season": [
+        {
+          "season": "2022-23",
+          "gws": 37,
+          "model_pts": 2111.0,
+          "last5_pts": 2103.0,
+          "notransfers_pts": 1814.0,
+          "model_hits": 20,
+          "last5_hits": 32
+        },
+        {
+          "season": "2023-24",
+          "gws": 38,
+          "model_pts": 1938.0,
+          "last5_pts": 2146.0,
+          "notransfers_pts": 1741.0,
+          "model_hits": 12,
+          "last5_hits": 19
+        },
+        {
+          "season": "2024-25",
+          "gws": 38,
+          "model_pts": 2210.0,
+          "last5_pts": 2075.0,
+          "notransfers_pts": 1688.0,
+          "model_hits": 10,
+          "last5_hits": 20
+        },
+        {
+          "season": "2025-26",
+          "gws": 38,
+          "model_pts": 1940.0,
+          "last5_pts": 1811.0,
+          "notransfers_pts": 1510.0,
+          "model_hits": 7,
+          "last5_hits": 23
+        }
+      ]
+    }
+  }
+}
