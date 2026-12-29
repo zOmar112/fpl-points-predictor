@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FPL Points Predictor — Team Shirt Palette Preview</title>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <h1>FPL Points Predictor — Team Kits Gallery</h1>
+        <p class="subtitle">Generic home-kit SVG preview (no crests, logos, sponsors, or numbers)</p>
+      </div>
+      <div class="meta-pills">
+        <span id="kits-season-pill" class="pill pill-accent">Loading…</span>
+        <span id="kits-count-pill" class="pill pill-muted">—</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="card">
+      <div class="card-head">
+        <h2>Home Kit Colors &amp; Patterns</h2>
+        <span class="muted">Reuses <code>TEAM_KIT_COLORS</code> and <code>renderShirtSvg()</code> from <code>docs/app.js</code></span>
+      </div>
+      <div id="kits-gallery" class="kits-grid"></div>
+    </div>
+  </main>
+</body>
+</html>

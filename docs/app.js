@@ -8,6 +8,332 @@ const STATE = {
   charts: {},
 };
 
+// Original generic home-kit palette per Premier League 3-letter team code
+// (no club crests, logos, sponsor text, brand marks, or numbers).
+// Patterns supported: "solid", "vertical stripes", "hoops", "halves", "sash".
+const TEAM_KIT_COLORS = {
+  // Current 2026-27 Premier League teams (20)
+  ARS: { name: "Arsenal", primary: "#dc2626", secondary: "#f8fafc", pattern: "solid", sleeve: "#f8fafc", collar: "#dc2626" },
+  AVL: { name: "Aston Villa", primary: "#670e36", secondary: "#95bfe5", pattern: "solid", sleeve: "#95bfe5", collar: "#95bfe5" },
+  BHA: { name: "Brighton", primary: "#0057b8", secondary: "#f8fafc", pattern: "vertical stripes", sleeve: "#0057b8", collar: "#f8fafc" },
+  BOU: { name: "Bournemouth", primary: "#c8102e", secondary: "#111827", pattern: "vertical stripes", sleeve: "#111827", collar: "#c8102e" },
+  BRE: { name: "Brentford", primary: "#d20000", secondary: "#f8fafc", pattern: "vertical stripes", sleeve: "#d20000", collar: "#111827" },
+  CHE: { name: "Chelsea", primary: "#034694", secondary: "#f8fafc", pattern: "solid", sleeve: "#034694", collar: "#f8fafc" },
+  COV: { name: "Coventry City", primary: "#62b5e5", secondary: "#1c2c5b", pattern: "solid", sleeve: "#62b5e5", collar: "#1c2c5b" },
+  CRY: { name: "Crystal Palace", primary: "#1b458f", secondary: "#c4122e", pattern: "vertical stripes", sleeve: "#1b458f", collar: "#c4122e" },
+  EVE: { name: "Everton", primary: "#003399", secondary: "#f8fafc", pattern: "solid", sleeve: "#003399", collar: "#f8fafc" },
+  FUL: { name: "Fulham", primary: "#f8fafc", secondary: "#111827", pattern: "solid", sleeve: "#f8fafc", collar: "#111827" },
+  HUL: { name: "Hull City", primary: "#f59e0b", secondary: "#111827", pattern: "vertical stripes", sleeve: "#f59e0b", collar: "#111827" },
+  IPS: { name: "Ipswich Town", primary: "#0047ab", secondary: "#f8fafc", pattern: "solid", sleeve: "#0047ab", collar: "#f8fafc" },
+  LEE: { name: "Leeds", primary: "#f8fafc", secondary: "#1d4ed8", pattern: "solid", sleeve: "#f8fafc", collar: "#facc15" },
+  LIV: { name: "Liverpool", primary: "#c8102e", secondary: "#f8fafc", pattern: "solid", sleeve: "#c8102e", collar: "#f8fafc" },
+  MCI: { name: "Man City", primary: "#6cabdd", secondary: "#f8fafc", pattern: "solid", sleeve: "#6cabdd", collar: "#f8fafc" },
+  MUN: { name: "Man Utd", primary: "#da291c", secondary: "#111827", pattern: "solid", sleeve: "#da291c", collar: "#111827" },
+  NEW: { name: "Newcastle", primary: "#111827", secondary: "#f8fafc", pattern: "vertical stripes", sleeve: "#111827", collar: "#f8fafc" },
+  NFO: { name: "Nott'm Forest", primary: "#dd0000", secondary: "#f8fafc", pattern: "solid", sleeve: "#dd0000", collar: "#f8fafc" },
+  SUN: { name: "Sunderland", primary: "#dc2626", secondary: "#f8fafc", pattern: "vertical stripes", sleeve: "#dc2626", collar: "#111827" },
+  TOT: { name: "Spurs", primary: "#f8fafc", secondary: "#132257", pattern: "solid", sleeve: "#f8fafc", collar: "#132257" },
+  // Additional recent Premier League clubs (multi-season compatibility)
+  BUR: { name: "Burnley", primary: "#6c1d45", secondary: "#99d6ea", pattern: "solid", sleeve: "#99d6ea", collar: "#99d6ea" },
+  LEI: { name: "Leicester City", primary: "#003090", secondary: "#fdbe11", pattern: "solid", sleeve: "#003090", collar: "#fdbe11" },
+  LUT: { name: "Luton Town", primary: "#f7630c", secondary: "#111827", pattern: "solid", sleeve: "#f7630c", collar: "#111827" },
+  SHU: { name: "Sheffield Utd", primary: "#ee2737", secondary: "#f8fafc", pattern: "vertical stripes", sleeve: "#ee2737", collar: "#111827" },
+  SOU: { name: "Southampton", primary: "#d71920", secondary: "#f8fafc", pattern: "vertical stripes", sleeve: "#d71920", collar: "#111827" },
+  WHU: { name: "West Ham", primary: "#7a263a", secondary: "#1bb1e7", pattern: "solid", sleeve: "#1bb1e7", collar: "#1bb1e7" },
+  WOL: { name: "Wolves", primary: "#fdb913", secondary: "#111827", pattern: "solid", sleeve: "#fdb913", collar: "#111827" },
+};
+
+const TEAM_NAME_TO_SHORT_FALLBACK = {
+  arsenal: "ARS",
+  "aston villa": "AVL",
+  bournemouth: "BOU",
+  brentford: "BRE",
+  brighton: "BHA",
+  burnley: "BUR",
+  chelsea: "CHE",
+  "coventry city": "COV",
+  "crystal palace": "CRY",
+  everton: "EVE",
+  fulham: "FUL",
+  "hull city": "HUL",
+  "ipswich town": "IPS",
+  leeds: "LEE",
+  "leicester city": "LEI",
+  liverpool: "LIV",
+  "luton town": "LUT",
+  "man city": "MCI",
+  "man utd": "MUN",
+  newcastle: "NEW",
+  "nott'm forest": "NFO",
+  "sheffield utd": "SHU",
+  southampton: "SOU",
+  spurs: "TOT",
+  sunderland: "SUN",
+  "west ham": "WHU",
+  wolves: "WOL",
+};
+
+// Distinct non-team goalkeeper kit (vivid orange with dark charcoal collar)
+const GK_KIT_COLORS = {
+  primary: "#f97316",
+  secondary: "#111827",
+  pattern: "solid",
+  sleeve: "#ea580c",
+  collar: "#111827",
+};
+const DEFAULT_KIT_COLORS = {
+  primary: "#64748b",
+  secondary: "#cbd5e1",
+  pattern: "solid",
+  sleeve: "#64748b",
+  collar: "#334155",
+};
+
+let _shirtClipSeq = 0;
+
+const POSITION_FULL_NAME = {
+  GK: "goalkeeper",
+  DEF: "defender",
+  MID: "midfielder",
+  FWD: "forward",
+};
+
+const SURNAME_PARTICLES = new Set(["van", "de", "da", "del", "di", "du", "el", "al", "la", "le", "st", "st.", "dos", "das"]);
+
+function getKitColors(player) {
+  if (player.position === "GK") return GK_KIT_COLORS;
+  const rawShort = player.team_short ? String(player.team_short).trim().toUpperCase() : "";
+  if (rawShort) {
+    if (Object.prototype.hasOwnProperty.call(TEAM_KIT_COLORS, rawShort)) {
+      return TEAM_KIT_COLORS[rawShort];
+    }
+    console.warn(`[FPL Pitch] Unknown team_short code "${rawShort}" (team: "${player.team || ""}"); using neutral fallback.`);
+    return DEFAULT_KIT_COLORS;
+  }
+  const fallbackCode = TEAM_NAME_TO_SHORT_FALLBACK[String(player.team || "").trim().toLowerCase()] || "";
+  if (fallbackCode && Object.prototype.hasOwnProperty.call(TEAM_KIT_COLORS, fallbackCode)) {
+    return TEAM_KIT_COLORS[fallbackCode];
+  }
+  if (player.team) {
+    console.warn(`[FPL Pitch] Missing team_short and unknown team "${player.team}"; using neutral fallback.`);
+  }
+  return DEFAULT_KIT_COLORS;
+}
+
+function formatShortPlayerName(name) {
+  const clean = String(name || "").trim();
+  if (clean.length <= 12) return clean;
+  const parts = clean.split(/\s+/);
+  if (parts.length <= 1) return clean;
+  const last = parts[parts.length - 1];
+  const prev = parts[parts.length - 2];
+  if (SURNAME_PARTICLES.has(prev.toLowerCase()) && `${prev} ${last}`.length <= 14) {
+    return `${prev} ${last}`;
+  }
+  return last;
+}
+
+function formatPlayerFixture(player) {
+  if (Array.isArray(player.fixture_list) && player.fixture_list.length > 0) {
+    return player.fixture_list
+      .filter((f) => f && f.opponent_short)
+      .map((f) => `${f.opponent_short} (${f.is_home ? "H" : "A"})`)
+      .join(" / ");
+  }
+  if (player.opponent_short) {
+    return `${player.opponent_short} (${player.is_home ? "H" : "A"})`;
+  }
+  return "";
+}
+
+function buildPlayerAriaLabel(player) {
+  const posWord = POSITION_FULL_NAME[player.position] || String(player.position || "player").toLowerCase();
+  const parts = [
+    player.name || "Unknown",
+    player.team || player.team_short || "Unknown team",
+    posWord,
+    `xP ${fmtNum(player.expected_points, 1)}`,
+  ];
+  const fix = formatPlayerFixture(player);
+  if (fix) parts.push(`vs ${fix}`);
+  if (player.is_captain) parts.push("captain");
+  else if (player.is_vice_captain) parts.push("vice-captain");
+  return parts.join(", ");
+}
+
+function renderShirtSvg(colors) {
+  const clipId = `shirt-clip-${++_shirtClipSeq}`;
+  const torsoPath = "M20 7 L25 5 Q32 11 39 5 L44 7 L45 53 Q32 56 19 53 Z";
+  const primary = colors.primary || DEFAULT_KIT_COLORS.primary;
+  const secondary = colors.secondary || DEFAULT_KIT_COLORS.secondary;
+  const sleeve = colors.sleeve || primary;
+  const collar = colors.collar || secondary;
+  const pattern = colors.pattern || "solid";
+
+  let patternSvg = "";
+  if (pattern === "vertical stripes") {
+    patternSvg = `
+      <rect x="21.5" y="4" width="4.4" height="53" fill="${secondary}" />
+      <rect x="29.8" y="4" width="4.4" height="53" fill="${secondary}" />
+      <rect x="38.1" y="4" width="4.4" height="53" fill="${secondary}" />
+    `;
+  } else if (pattern === "hoops") {
+    patternSvg = `
+      <rect x="18" y="14" width="28" height="7" fill="${secondary}" />
+      <rect x="18" y="28" width="28" height="7" fill="${secondary}" />
+      <rect x="18" y="42" width="28" height="7" fill="${secondary}" />
+    `;
+  } else if (pattern === "halves") {
+    patternSvg = `<rect x="32" y="4" width="16" height="53" fill="${secondary}" />`;
+  } else if (pattern === "sash") {
+    patternSvg = `<polygon points="18,12 26,4 46,45 38,56" fill="${secondary}" />`;
+  }
+
+  return `
+    <svg class="shirt-svg" viewBox="0 0 64 58" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="${clipId}">
+          <path d="${torsoPath}" />
+        </clipPath>
+      </defs>
+      <!-- Left and right sleeves -->
+      <path d="M20 7 L6 17 L13 28 L21 23 Z" fill="${sleeve}" stroke="#0f172a" stroke-opacity="0.38" stroke-width="1.4" stroke-linejoin="round" />
+      <path d="M44 7 L58 17 L51 28 L43 23 Z" fill="${sleeve}" stroke="#0f172a" stroke-opacity="0.38" stroke-width="1.4" stroke-linejoin="round" />
+      <!-- Torso base + clipped kit pattern -->
+      <g clip-path="url(#${clipId})">
+        <rect x="18" y="4" width="28" height="53" fill="${primary}" />
+        ${patternSvg}
+        <path d="M32 10 L32 55" stroke="#000000" stroke-opacity="0.06" stroke-width="1.2" />
+      </g>
+      <!-- Crisp outer torso outline -->
+      <path d="${torsoPath}" fill="none" stroke="#0f172a" stroke-opacity="0.38" stroke-width="1.4" stroke-linejoin="round" />
+      <!-- Contrasting collar & sleeve cuffs -->
+      <path d="M25 5 Q32 12 39 5" fill="none" stroke="${collar}" stroke-width="2.8" stroke-linecap="round" />
+      <path d="M7.5 19.5 L12 26.5" stroke="${collar}" stroke-width="2" stroke-linecap="round" opacity="0.88" />
+      <path d="M56.5 19.5 L52 26.5" stroke="${collar}" stroke-width="2" stroke-linecap="round" opacity="0.88" />
+    </svg>
+  `;
+}
+
+function renderPitchLinesSvg() {
+  return `
+    <svg class="pitch-lines-svg" viewBox="0 0 600 760" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="var(--pitch-line)" stroke-width="2" vector-effect="non-scaling-stroke">
+        <!-- Outer boundary -->
+        <rect x="16" y="16" width="568" height="728" rx="4" />
+        <!-- Halfway line & center circle -->
+        <line x1="16" y1="380" x2="584" y2="380" />
+        <ellipse cx="300" cy="380" rx="68" ry="68" />
+        <circle cx="300" cy="380" r="3" fill="var(--pitch-line)" />
+        <!-- Top penalty area, 6-yard box, spot, and arc -->
+        <rect x="150" y="16" width="300" height="114" />
+        <rect x="224" y="16" width="152" height="44" />
+        <circle cx="300" cy="94" r="2.5" fill="var(--pitch-line)" />
+        <path d="M 244 130 A 68 54 0 0 0 356 130" />
+        <!-- Bottom penalty area, 6-yard box, spot, and arc -->
+        <rect x="150" y="630" width="300" height="114" />
+        <rect x="224" y="700" width="152" height="44" />
+        <circle cx="300" cy="666" r="2.5" fill="var(--pitch-line)" />
+        <path d="M 244 630 A 68 54 0 0 1 356 630" />
+        <!-- Corner arcs -->
+        <path d="M 16 32 A 16 16 0 0 0 32 16" />
+        <path d="M 568 16 A 16 16 0 0 0 584 32" />
+        <path d="M 16 728 A 16 16 0 0 1 32 744" />
+        <path d="M 568 744 A 16 16 0 0 1 584 728" />
+      </g>
+    </svg>
+  `;
+}
+
+function renderPlayerTile(player, slotLabel = "") {
+  const colors = getKitColors(player);
+  const displayName = formatShortPlayerName(player.name);
+  const fixtureText = formatPlayerFixture(player);
+  const ariaLabel = buildPlayerAriaLabel(player);
+
+  const capBadge = player.is_captain
+    ? '<span class="badge-cap" title="Captain" aria-hidden="true">C</span>'
+    : player.is_vice_captain
+    ? '<span class="badge-vc" title="Vice-Captain" aria-hidden="true">V</span>'
+    : "";
+
+  const chanceVal =
+    player.chance_of_playing !== null && player.chance_of_playing !== undefined && player.chance_of_playing !== ""
+      ? Number(player.chance_of_playing)
+      : null;
+  const hasChanceWarning = chanceVal !== null && !Number.isNaN(chanceVal) && chanceVal < 100;
+  let availDot = "";
+  if (hasChanceWarning) {
+    const severeCls = chanceVal <= 25 ? " severe" : "";
+    const tip = player.news ? `${player.news} (${chanceVal}%)` : `Chance of playing: ${chanceVal}%`;
+    availDot = `<span class="avail-dot${severeCls}" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}"></span>`;
+  }
+
+  const slotHtml = slotLabel ? `<div class="bench-slot-label">${escapeHtml(slotLabel)}</div>` : "";
+  const fixtureHtml = fixtureText ? `<div class="player-fixture">${escapeHtml(fixtureText)}</div>` : "";
+
+  return `
+    <div class="player-tile" role="group" aria-label="${escapeHtml(ariaLabel)}">
+      ${slotHtml}
+      <div class="shirt-wrap">
+        ${renderShirtSvg(colors)}
+        ${availDot}
+        ${capBadge}
+      </div>
+      <div class="player-name-box" title="${escapeHtml(player.name)}">${escapeHtml(displayName)}</div>
+      ${fixtureHtml}
+      <div class="player-xp-pill">${fmtNum(player.expected_points, 1)} xP</div>
+    </div>
+  `;
+}
+
+function renderLineupPitch(container, { players, bench = null, emptyMessage = "No valid XI available yet." }) {
+  if (!container) return;
+  const hasBench = Array.isArray(bench) && bench.length > 0;
+  container.classList.toggle("has-bench", hasBench);
+
+  if (!Array.isArray(players) || !players.length) {
+    container.innerHTML = `<div class="pitch-board">${renderPitchLinesSvg()}<p class="pitch-empty">${escapeHtml(emptyMessage)}</p></div>`;
+    return;
+  }
+
+  const rowOrder = ["GK", "DEF", "MID", "FWD"];
+  const rowsHtml = rowOrder
+    .map((pos) => {
+      const group = players.filter((p) => p.position === pos);
+      if (!group.length) return "";
+      const tiles = group.map((p) => renderPlayerTile(p)).join("");
+      return `<div class="pitch-row" data-row="${pos}">${tiles}</div>`;
+    })
+    .join("");
+
+  let benchHtml = "";
+  if (hasBench) {
+    const benchTiles = bench
+      .map((p, idx) => renderPlayerTile(p, idx === 0 && p.position === "GK" ? "GK" : `Sub ${idx}`))
+      .join("");
+    benchHtml = `
+      <div class="bench-strip" aria-label="Bench">
+        <div class="bench-head">
+          <span class="bench-title">Bench</span>
+          <span class="bench-hint">Auto-sub order</span>
+        </div>
+        <div class="bench-row">${benchTiles}</div>
+      </div>
+    `;
+  }
+
+  container.innerHTML = `
+    <div class="pitch-board" role="region" aria-label="Starting XI pitch lineup">
+      ${renderPitchLinesSvg()}
+      <div class="pitch-rows">
+        ${rowsHtml}
+      </div>
+    </div>
+    ${benchHtml}
+  `;
+}
+
 async function fetchJsonSafe(path) {
   try {
     const resp = await fetch(path, { cache: "no-store" });
@@ -104,36 +430,13 @@ function renderPitch(bestXi) {
   const container = document.getElementById("pitch-container");
   const metaEl = document.getElementById("xi-meta");
   if (!bestXi || !bestXi.players || !bestXi.players.length) {
-    container.innerHTML = '<p class="muted" style="text-align:center;color:#fff">No valid XI available yet.</p>';
+    renderLineupPitch(container, { players: [], bench: null });
     metaEl.textContent = "";
     return;
   }
   metaEl.textContent = `Formation ${bestXi.formation} · XI ${fmtNum(bestXi.total_xpts)} xPts · w/ (C) ${fmtNum(bestXi.total_with_captain)} xPts`;
-
-  const rows = ["GK", "DEF", "MID", "FWD"];
-  container.innerHTML = rows
-    .map((pos) => {
-      const group = bestXi.players.filter((p) => p.position === pos);
-      const cards = group
-        .map((p) => {
-          const badge = p.is_captain
-            ? '<span class="badge-c" title="Captain">C</span>'
-            : p.is_vice_captain
-            ? '<span class="badge-v" title="Vice-Captain">V</span>'
-            : "";
-          return `
-            <div class="pitch-card">
-              ${badge}
-              <div class="p-name">${escapeHtml(p.name)}</div>
-              <div class="p-sub">${escapeHtml(p.team)} · £${fmtNum(p.price, 1)}m</div>
-              <div class="p-pts">${fmtNum(p.expected_points)} xP</div>
-            </div>
-          `;
-        })
-        .join("");
-      return `<div class="pitch-row">${cards}</div>`;
-    })
-    .join("");
+  // Best Valid XI has no bench and shows none.
+  renderLineupPitch(container, { players: bestXi.players, bench: null });
 }
 
 function renderTopPicks(topPicks) {
@@ -381,32 +684,25 @@ function renderPlayAlong(pa) {
   const dec = pa.latest_decision;
   if (dec) {
     document.getElementById("playalong-decision-card").classList.remove("hidden");
-    document.getElementById("playalong-dec-title").textContent = `Latest Logged Decision — GW ${dec.gameweek}`;
+    const formStr = dec.formation ? ` (${dec.formation})` : "";
+    document.getElementById("playalong-dec-title").textContent = `Latest Logged Decision — GW ${dec.gameweek}${formStr}`;
     document.getElementById("playalong-dec-meta").textContent = `Logged ${fmtUtc(dec.timestamp_utc)} · Hit -${dec.hit_cost} · Projected XI+(C): ${fmtNum(dec.expected_xi_points)} xPts`;
     document.getElementById("playalong-dec-reason").textContent = dec.reason;
+
+    renderLineupPitch(document.getElementById("playalong-pitch-container"), {
+      players: dec.xi || [],
+      bench: dec.bench || [],
+      emptyMessage: "No logged XI yet.",
+    });
 
     const trBox = document.getElementById("playalong-transfers");
     if (dec.transfers_out?.length) {
       const outLi = dec.transfers_out.map((t) => `<li>${escapeHtml(t.name)} (${escapeHtml(t.team)}, sell £${fmtNum(t.selling_price, 1)}m)</li>`).join("");
       const inLi = dec.transfers_in.map((t) => `<li>${escapeHtml(t.name)} (${escapeHtml(t.team)}, buy £${fmtNum(t.buying_price, 1)}m)</li>`).join("");
-      trBox.innerHTML = `<div class="transfer-box"><strong>OUT</strong><ul>${outLi}</ul></div><div class="transfer-box"><strong>IN</strong><ul>${inLi}</ul></div>`;
+      trBox.innerHTML = `<div class="transfer-box"><strong>Transfers OUT</strong><ul>${outLi}</ul></div><div class="transfer-box"><strong>Transfers IN</strong><ul>${inLi}</ul></div>`;
     } else {
-      trBox.innerHTML = `<div class="transfer-box"><strong>Transfers:</strong> None</div>`;
+      trBox.innerHTML = `<div class="transfer-box"><strong>Transfers:</strong> None (rolled free transfer)</div>`;
     }
-
-    document.getElementById("playalong-xi-tbody").innerHTML = (dec.xi || [])
-      .map(
-        (p) => `
-        <tr>
-          <td>${p.is_captain ? "<strong>(C)</strong>" : p.is_vice_captain ? "(V)" : "XI"}</td>
-          <td>${escapeHtml(p.position)}</td>
-          <td><strong>${escapeHtml(p.name)}</strong></td>
-          <td>${escapeHtml(p.team)}</td>
-          <td class="num">£${fmtNum(p.price, 1)}m</td>
-          <td class="num">${fmtNum(p.expected_points)}</td>
-        </tr>`
-      )
-      .join("");
   }
 }
 
@@ -453,7 +749,83 @@ function renderAboutBacktest(accuracy) {
   `;
 }
 
+async function initKitsGallery() {
+  const gallery = document.getElementById("kits-gallery");
+  if (!gallery) return;
+
+  const nextGw = await fetchJsonSafe("data/next_gw.json");
+  const seasonEl = document.getElementById("kits-season-pill");
+  const countEl = document.getElementById("kits-count-pill");
+
+  // Prefer the exact 20 teams from the current season's exported data if present.
+  const teamMap = new Map();
+  if (nextGw && Array.isArray(nextGw.players)) {
+    for (const p of nextGw.players) {
+      if (p.team_short && !teamMap.has(p.team_short)) {
+        teamMap.set(p.team_short, p.team || TEAM_KIT_COLORS[p.team_short]?.name || p.team_short);
+      }
+    }
+  }
+
+  let entries = [];
+  if (teamMap.size > 0) {
+    entries = [...teamMap.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([code, name]) => ({ code, name, player: { team_short: code, team: name, position: "MID" } }));
+    if (seasonEl) seasonEl.textContent = `${nextGw.season || "Current Season"} (${entries.length} teams)`;
+  } else {
+    entries = Object.keys(TEAM_KIT_COLORS)
+      .sort()
+      .map((code) => ({
+        code,
+        name: TEAM_KIT_COLORS[code].name || code,
+        player: { team_short: code, team: TEAM_KIT_COLORS[code].name || code, position: "MID" },
+      }));
+    if (seasonEl) seasonEl.textContent = `All Mapped Clubs (${entries.length})`;
+  }
+
+  if (countEl) countEl.textContent = `${entries.length} clubs + GK & fallback`;
+
+  const clubCards = entries
+    .map(({ code, name, player }) => {
+      const kit = getKitColors(player);
+      return `
+        <div class="kit-card" role="group" aria-label="${escapeHtml(`${code} ${name} home kit, ${kit.pattern}`)}">
+          <div class="kit-shirt-stage">${renderShirtSvg(kit)}</div>
+          <div class="kit-code">${escapeHtml(code)}</div>
+          <div class="kit-name">${escapeHtml(name)}</div>
+          <div class="kit-pattern">${escapeHtml(kit.pattern || "solid")}</div>
+        </div>
+      `;
+    })
+    .join("");
+
+  const specialCards = [
+    { code: "GK", name: "Goalkeeper", kit: GK_KIT_COLORS, label: "distinct GK" },
+    { code: "???", name: "Unknown Fallback", kit: DEFAULT_KIT_COLORS, label: "neutral fallback" },
+  ]
+    .map(
+      ({ code, name, kit, label }) => `
+      <div class="kit-card kit-card-special" role="group" aria-label="${escapeHtml(`${name} shirt`)}">
+        <div class="kit-shirt-stage">${renderShirtSvg(kit)}</div>
+        <div class="kit-code">${escapeHtml(code)}</div>
+        <div class="kit-name">${escapeHtml(name)}</div>
+        <div class="kit-pattern">${escapeHtml(label)}</div>
+      </div>
+    `
+    )
+    .join("");
+
+  gallery.innerHTML = clubCards + specialCards;
+}
+
 async function initDashboard() {
+  if (document.getElementById("kits-gallery")) {
+    await initKitsGallery();
+    return;
+  }
+  if (!document.getElementById("tab-next-gw")) return;
+
   setupTabs();
   const [meta, nextGw, topPicks, accuracy, playalong] = await Promise.all([
     fetchJsonSafe("data/meta.json"),

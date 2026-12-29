@@ -106,11 +106,111 @@ def _find_latest_ledger_csv(root: Path) -> Path | None:
     return found[-1][1]
 
 
-def _row_to_public_player(r: Mapping[str, Any]) -> dict[str, Any]:
+def _load_fixture_context(root: Path, season: str = LIVE_SEASON) -> dict[str, Any]:
+    """Load team short codes and per-GW fixtures from local live_cache if present (no network)."""
+    cache_dir = root / "data" / "live_cache" / season
+    bs_path = cache_dir / "bootstrap_static.json"
+    fix_path = cache_dir / "fixtures.json"
+
+    team_name_to_short: dict[str, str] = {}
+    team_name_lower_to_short: dict[str, str] = {}
+    team_id_to_short: dict[int, str] = {}
+    team_id_to_name: dict[int, str] = {}
+
+    if bs_path.is_file():
+        try:
+            bs = json.loads(bs_path.read_text(encoding="utf-8"))
+            for t in bs.get("teams", []):
+                tid = int(t["id"])
+                name = str(t["name"])
+                short = str(t.get("short_name") or "").strip().upper()
+                if short:
+                    team_id_to_short[tid] = short
+                    team_name_to_short[name] = short
+                    team_name_lower_to_short[name.strip().lower()] = short
+                team_id_to_name[tid] = name
+        except Exception:  # noqa: BLE001
+            pass
+
+    # Map (gw, team_name_lower) -> list of {"opponent_short": str, "is_home": bool}
+    fixtures_by_gw_team: dict[tuple[int, str], list[dict[str, Any]]] = {}
+    if fix_path.is_file() and team_id_to_short and team_id_to_name:
+        try:
+            raw_fix = json.loads(fix_path.read_text(encoding="utf-8"))
+            sorted_fix = sorted(
+                (f for f in raw_fix if f.get("event") is not None),
+                key=lambda f: (int(f["event"]), str(f.get("kickoff_time") or ""), int(f.get("id") or 0)),
+            )
+            for f in sorted_fix:
+                gw = int(f["event"])
+                th = int(f["team_h"])
+                ta = int(f["team_a"])
+                h_name = team_id_to_name.get(th)
+                a_name = team_id_to_name.get(ta)
+                h_short = team_id_to_short.get(th)
+                a_short = team_id_to_short.get(ta)
+                if h_name and a_short:
+                    fixtures_by_gw_team.setdefault((gw, h_name.strip().lower()), []).append(
+                        {"opponent_short": a_short, "is_home": True}
+                    )
+                if a_name and h_short:
+                    fixtures_by_gw_team.setdefault((gw, a_name.strip().lower()), []).append(
+                        {"opponent_short": h_short, "is_home": False}
+                    )
+        except Exception:  # noqa: BLE001
+            pass
+
+    return {
+        "team_name_to_short": team_name_to_short,
+        "team_name_lower_to_short": team_name_lower_to_short,
+        "fixtures_by_gw_team": fixtures_by_gw_team,
+    }
+
+
+def _enrich_player_fixture_fields(
+    player: dict[str, Any],
+    *,
+    gw: int | None,
+    fixture_ctx: Mapping[str, Any] | None,
+) -> dict[str, Any]:
+    """Add `team_short`, `opponent_short`, `is_home` (and DGW `fixture_list`) when available."""
+    if not fixture_ctx:
+        return player
+    team_name = str(player.get("team") or "").strip()
+    if not team_name:
+        return player
+
+    team_short = fixture_ctx.get("team_name_to_short", {}).get(team_name) or fixture_ctx.get(
+        "team_name_lower_to_short", {}
+    ).get(team_name.lower())
+    if team_short:
+        player["team_short"] = team_short
+
+    if gw is not None:
+        gw_fix = fixture_ctx.get("fixtures_by_gw_team", {}).get((int(gw), team_name.lower()), [])
+        if len(gw_fix) == 1:
+            player["opponent_short"] = gw_fix[0]["opponent_short"]
+            player["is_home"] = bool(gw_fix[0]["is_home"])
+        elif len(gw_fix) > 1:
+            player["opponent_short"] = gw_fix[0]["opponent_short"]
+            player["is_home"] = bool(gw_fix[0]["is_home"])
+            player["fixture_list"] = [
+                {"opponent_short": fx["opponent_short"], "is_home": bool(fx["is_home"])}
+                for fx in gw_fix
+            ]
+    return player
+
+
+def _row_to_public_player(
+    r: Mapping[str, Any],
+    *,
+    gw: int | None = None,
+    fixture_ctx: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
     chance = _clean_json_val(r.get("chance_of_playing"))
     news_val = r.get("news", "")
     news_str = "" if pd.isna(news_val) else str(news_val).strip()
-    return {
+    player = {
         "name": str(r["player"]),
         "player_name": str(r.get("player_name", r["player"])),
         "team": str(r["team"]),
@@ -125,9 +225,15 @@ def _row_to_public_player(r: Mapping[str, Any]) -> dict[str, Any]:
         "fixtures": str(r.get("fixtures", "")),
         "n_fixtures": int(r.get("n_fixtures", 1)),
     }
+    return _enrich_player_fixture_fields(player, gw=gw, fixture_ctx=fixture_ctx)
 
 
-def _select_best_valid_xi(ledger_df: pd.DataFrame) -> dict[str, Any] | None:
+def _select_best_valid_xi(
+    ledger_df: pd.DataFrame,
+    *,
+    gw: int | None = None,
+    fixture_ctx: Mapping[str, Any] | None = None,
+) -> dict[str, Any] | None:
     """Pick the best valid 11-player XI by expected points (max 3 per club, playable only)."""
     if ledger_df.empty:
         return None
@@ -195,7 +301,7 @@ def _select_best_valid_xi(ledger_df: pd.DataFrame) -> dict[str, Any] | None:
 
     pub_players = []
     for r in best_players:
-        p = _row_to_public_player(r)
+        p = _row_to_public_player(r, gw=gw, fixture_ctx=fixture_ctx)
         p["is_captain"] = p["name"] == cap_name
         p["is_vice_captain"] = p["name"] == vc_name
         pub_players.append(p)
@@ -211,7 +317,10 @@ def _select_best_valid_xi(ledger_df: pd.DataFrame) -> dict[str, Any] | None:
     }
 
 
-def _build_playalong_payload(root: Path) -> dict[str, Any]:
+def _build_playalong_payload(
+    root: Path,
+    fixture_ctx: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
     """Export public paper-team play-along data (strictly NO entry_id or real-team points)."""
     status_df, info = build_status_dataframe(root, entry_id=None)
 
@@ -249,34 +358,61 @@ def _build_playalong_payload(root: Path) -> dict[str, Any]:
         if dec_files:
             dec_files.sort(key=lambda pair: pair[0])
             raw_dec = json.loads(dec_files[-1][1].read_text(encoding="utf-8"))
+            dec_gw = int(raw_dec["gameweek"])
             sq_by_key = {str(p["player_key"]): p for p in raw_dec.get("squad", [])}
             xi_players = [
-                {
-                    "name": sq_by_key[k]["web_name"],
-                    "position": sq_by_key[k]["position"],
-                    "team": sq_by_key[k]["team"],
-                    "price": round(int(sq_by_key[k]["current_price_tenths"]) / 10.0, 1),
-                    "expected_points": round(float(sq_by_key[k]["expected_points"]), 2),
-                    "is_captain": k == raw_dec.get("captain"),
-                    "is_vice_captain": k == raw_dec.get("vice_captain"),
-                }
+                _enrich_player_fixture_fields(
+                    {
+                        "name": sq_by_key[k]["web_name"],
+                        "position": sq_by_key[k]["position"],
+                        "team": sq_by_key[k]["team"],
+                        "price": round(int(sq_by_key[k]["current_price_tenths"]) / 10.0, 1),
+                        "expected_points": round(float(sq_by_key[k]["expected_points"]), 2),
+                        "is_captain": k == raw_dec.get("captain"),
+                        "is_vice_captain": k == raw_dec.get("vice_captain"),
+                        **(
+                            {"chance_of_playing": _clean_json_val(sq_by_key[k]["chance_of_playing_next_round"])}
+                            if "chance_of_playing_next_round" in sq_by_key[k]
+                            else {}
+                        ),
+                        **({"status": str(sq_by_key[k]["status"])} if "status" in sq_by_key[k] else {}),
+                        **({"news": str(sq_by_key[k]["news"])} if "news" in sq_by_key[k] else {}),
+                    },
+                    gw=dec_gw,
+                    fixture_ctx=fixture_ctx,
+                )
                 for k in raw_dec.get("xi", [])
                 if k in sq_by_key
             ]
             bench_keys = [raw_dec.get("bench_gk"), *raw_dec.get("bench_outfield", [])]
             bench_players = [
-                {
-                    "name": sq_by_key[k]["web_name"],
-                    "position": sq_by_key[k]["position"],
-                    "team": sq_by_key[k]["team"],
-                    "price": round(int(sq_by_key[k]["current_price_tenths"]) / 10.0, 1),
-                    "expected_points": round(float(sq_by_key[k]["expected_points"]), 2),
-                }
+                _enrich_player_fixture_fields(
+                    {
+                        "name": sq_by_key[k]["web_name"],
+                        "position": sq_by_key[k]["position"],
+                        "team": sq_by_key[k]["team"],
+                        "price": round(int(sq_by_key[k]["current_price_tenths"]) / 10.0, 1),
+                        "expected_points": round(float(sq_by_key[k]["expected_points"]), 2),
+                        **(
+                            {"chance_of_playing": _clean_json_val(sq_by_key[k]["chance_of_playing_next_round"])}
+                            if "chance_of_playing_next_round" in sq_by_key[k]
+                            else {}
+                        ),
+                        **({"status": str(sq_by_key[k]["status"])} if "status" in sq_by_key[k] else {}),
+                        **({"news": str(sq_by_key[k]["news"])} if "news" in sq_by_key[k] else {}),
+                    },
+                    gw=dec_gw,
+                    fixture_ctx=fixture_ctx,
+                )
                 for k in bench_keys
                 if k and k in sq_by_key
             ]
+            def_c = sum(1 for p in xi_players if p["position"] == "DEF")
+            mid_c = sum(1 for p in xi_players if p["position"] == "MID")
+            fwd_c = sum(1 for p in xi_players if p["position"] == "FWD")
             latest_decision = {
-                "gameweek": int(raw_dec["gameweek"]),
+                "gameweek": dec_gw,
+                "formation": f"{def_c}-{mid_c}-{fwd_c}",
                 "timestamp_utc": raw_dec.get("timestamp_utc"),
                 "deadline_time_utc": raw_dec.get("deadline_time_utc"),
                 "reason": raw_dec.get("reason", ""),
@@ -350,12 +486,16 @@ def export_site_data(
         deadline = str(first["deadline_time_utc"])
         data_cutoff = int(first["training_cutoff_gw"]) if "training_cutoff_gw" in ledger_df.columns else None
         season = str(first.get("season", LIVE_SEASON))
+        fixture_ctx = _load_fixture_context(root, season=season)
 
         filtered = ledger_df[ledger_df["expected_points_total"].astype(float) > MIN_EXPORT_XPTS].sort_values(
             ["expected_points_total", "expected_minutes", "element_id"],
             ascending=[False, False, True],
         )
-        players_list = [_row_to_public_player(r) for r in filtered.to_dict("records")]
+        players_list = [
+            _row_to_public_player(r, gw=target_gw, fixture_ctx=fixture_ctx)
+            for r in filtered.to_dict("records")
+        ]
 
         next_gw_payload: dict[str, Any] = {
             "has_data": True,
@@ -377,11 +517,17 @@ def export_site_data(
             ascending=[False, False, True],
         )
         top_by_pos = {
-            pos: [_row_to_public_player(r) for r in playable_sorted[playable_sorted["position"] == pos].head(5).to_dict("records")]
+            pos: [
+                _row_to_public_player(r, gw=target_gw, fixture_ctx=fixture_ctx)
+                for r in playable_sorted[playable_sorted["position"] == pos].head(5).to_dict("records")
+            ]
             for pos in rules.POSITION_ORDER
         }
-        top_15 = [_row_to_public_player(r) for r in playable_sorted.head(15).to_dict("records")]
-        best_xi = _select_best_valid_xi(ledger_df)
+        top_15 = [
+            _row_to_public_player(r, gw=target_gw, fixture_ctx=fixture_ctx)
+            for r in playable_sorted.head(15).to_dict("records")
+        ]
+        best_xi = _select_best_valid_xi(ledger_df, gw=target_gw, fixture_ctx=fixture_ctx)
 
         top_picks_payload: dict[str, Any] = {
             "has_data": True,
@@ -393,6 +539,7 @@ def export_site_data(
             "best_xi": best_xi,
         }
     else:
+        fixture_ctx = _load_fixture_context(root, season=season)
         next_gw_payload = {
             "has_data": False,
             "dry_run": bool(dry_run_label),
@@ -434,7 +581,7 @@ def export_site_data(
     }
 
     # 4. playalong.json (strictly paper team + shadows + FPL avg; never real entry_id)
-    playalong_payload = _build_playalong_payload(root)
+    playalong_payload = _build_playalong_payload(root, fixture_ctx=fixture_ctx)
 
     # 5. meta.json
     meta_payload: dict[str, Any] = {

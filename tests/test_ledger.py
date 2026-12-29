@@ -292,6 +292,129 @@ class TestLedgerAndSiteExport(unittest.TestCase):
             with self.assertRaises(AssertionError):
                 _assert_no_private_keys({"nested": {"entry_id": 12345}})
 
+    def test_export_fixture_enrichment_present_and_missing_safe(self) -> None:
+        """Verify team_short/opponent_short/is_home/DGW fixture_list when cached, and clean omission when missing."""
+        with tempfile.TemporaryDirectory() as tmp, patch("requests.Session.get", side_effect=_forbid_network):
+            root = Path(tmp)
+            bootstrap, fixtures, preds = _make_ledger_mock_api()
+            # Add 3-letter short_names to mock bootstrap teams
+            short_codes = {1: "CLA", 2: "CLB", 3: "CLC", 4: "CLD", 5: "CLE", 6: "CLF"}
+            for t in bootstrap["teams"]:
+                t["short_name"] = short_codes[t["id"]]
+
+            before_dl = datetime(2026, 12, 29, 17, 0, 0, tzinfo=timezone.utc)
+            with redirect_stdout(io.StringIO()):
+                cmd_record(root, gw=18, bootstrap=bootstrap, fixtures=fixtures, precomputed_df=preds, now_utc=before_dl)
+
+            # Create a mock play-along decision for GW18 (11 XI + 4 bench)
+            dec_dir = root / "results" / "live_log"
+            dec_dir.mkdir(parents=True, exist_ok=True)
+            squad_entries = [
+                {"player_key": "gk one", "web_name": "GkOne", "position": "GK", "team": "ClubA", "current_price_tenths": 50, "expected_points": 6.2},
+                {"player_key": "gk two", "web_name": "GkTwo", "position": "GK", "team": "ClubB", "current_price_tenths": 45, "expected_points": 3.8},
+                {"player_key": "def one", "web_name": "DefOne", "position": "DEF", "team": "ClubA", "current_price_tenths": 60, "expected_points": 6.8},
+                {"player_key": "def two", "web_name": "DefTwo", "position": "DEF", "team": "ClubB", "current_price_tenths": 55, "expected_points": 4.4},
+                {"player_key": "def three", "web_name": "DefThree", "position": "DEF", "team": "ClubC", "current_price_tenths": 50, "expected_points": 3.5},
+                {"player_key": "def four", "web_name": "DefFour", "position": "DEF", "team": "ClubE", "current_price_tenths": 48, "expected_points": 4.1},
+                {"player_key": "def five", "web_name": "DefFive", "position": "DEF", "team": "ClubF", "current_price_tenths": 45, "expected_points": 3.9},
+                {"player_key": "mid star", "web_name": "MidStar", "position": "MID", "team": "ClubA", "current_price_tenths": 105, "expected_points": 9.4},
+                {"player_key": "mid two", "web_name": "MidTwo", "position": "MID", "team": "ClubB", "current_price_tenths": 80, "expected_points": 5.9},
+                {"player_key": "mid three", "web_name": "MidThree", "position": "MID", "team": "ClubC", "current_price_tenths": 70, "expected_points": 5.1},
+                {"player_key": "mid four", "web_name": "MidFour", "position": "MID", "team": "ClubE", "current_price_tenths": 65, "expected_points": 4.6},
+                {"player_key": "mid tiny", "web_name": "MidTiny", "position": "MID", "team": "ClubF", "current_price_tenths": 45, "expected_points": 0.2},
+                {"player_key": "fwd ace", "web_name": "FwdAce", "position": "FWD", "team": "ClubB", "current_price_tenths": 115, "expected_points": 7.6},
+                {"player_key": "fwd two", "web_name": "FwdTwo", "position": "FWD", "team": "ClubC", "current_price_tenths": 85, "expected_points": 5.3},
+                {"player_key": "fwd three", "web_name": "FwdThree", "position": "FWD", "team": "ClubE", "current_price_tenths": 70, "expected_points": 0.0},
+            ]
+            decision_payload = {
+                "gameweek": 18,
+                "timestamp_utc": before_dl.isoformat(),
+                "deadline_time_utc": "2026-12-29T18:00:00Z",
+                "reason": "Hold",
+                "hit_cost": 0,
+                "expected_xi_points": 72.5,
+                "captain": "mid star",
+                "vice_captain": "fwd ace",
+                "transfers_out": [],
+                "transfers_in": [],
+                "squad": squad_entries,
+                "xi": ["gk one", "def one", "def two", "def four", "def five", "mid star", "mid two", "mid three", "mid four", "fwd ace", "fwd two"],
+                "bench_gk": "gk two",
+                "bench_outfield": ["def three", "mid tiny", "fwd three"],
+            }
+            (dec_dir / "decision_gw18.json").write_text(json.dumps(decision_payload), encoding="utf-8")
+
+            # 1) Missing live_cache fixtures -> exporter succeeds and omits fixture enrichment fields cleanly
+            written_no_cache = export_site_data(root)
+            ng_nc = json.loads(written_no_cache["next_gw.json"].read_text(encoding="utf-8"))
+            tp_nc = json.loads(written_no_cache["top_picks.json"].read_text(encoding="utf-8"))
+            pa_nc = json.loads(written_no_cache["playalong.json"].read_text(encoding="utf-8"))
+            for p in ng_nc["players"]:
+                self.assertNotIn("team_short", p)
+                self.assertNotIn("opponent_short", p)
+                self.assertNotIn("is_home", p)
+                self.assertNotIn("fixture_list", p)
+            for p in tp_nc["best_xi"]["players"]:
+                self.assertNotIn("team_short", p)
+            for p in pa_nc["latest_decision"]["xi"] + pa_nc["latest_decision"]["bench"]:
+                self.assertNotIn("team_short", p)
+                self.assertNotIn("opponent_short", p)
+
+            # 2) Populated live_cache fixtures -> exporter adds team_short, opponent_short, is_home, and DGW fixture_list
+            cache_dir = root / "data" / "live_cache" / "2026-27"
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            (cache_dir / "bootstrap_static.json").write_text(json.dumps(bootstrap), encoding="utf-8")
+            (cache_dir / "fixtures.json").write_text(json.dumps(fixtures), encoding="utf-8")
+
+            written = export_site_data(root)
+            ng = json.loads(written["next_gw.json"].read_text(encoding="utf-8"))
+            tp = json.loads(written["top_picks.json"].read_text(encoding="utf-8"))
+            pa = json.loads(written["playalong.json"].read_text(encoding="utf-8"))
+
+            ng_by_name = {p["name"]: p for p in ng["players"]}
+            # Single-GW away player: FwdAce (ClubB -> CLB, away at ClubA -> CLA)
+            self.assertEqual(ng_by_name["FwdAce"]["team_short"], "CLB")
+            self.assertEqual(ng_by_name["FwdAce"]["opponent_short"], "CLA")
+            self.assertIs(ng_by_name["FwdAce"]["is_home"], False)
+            self.assertNotIn("fixture_list", ng_by_name["FwdAce"])
+
+            # Double-GW player: MidStar (ClubA -> CLA, H vs CLB then A vs CLF)
+            self.assertEqual(ng_by_name["MidStar"]["team_short"], "CLA")
+            self.assertEqual(
+                ng_by_name["MidStar"]["fixture_list"],
+                [
+                    {"opponent_short": "CLB", "is_home": True},
+                    {"opponent_short": "CLF", "is_home": False},
+                ],
+            )
+
+            # Best XI players in top_picks.json carry the new fields
+            xi_by_name = {p["name"]: p for p in tp["best_xi"]["players"]}
+            self.assertEqual(xi_by_name["MidStar"]["team_short"], "CLA")
+            self.assertEqual(len(xi_by_name["MidStar"]["fixture_list"]), 2)
+            self.assertEqual(xi_by_name["FwdAce"]["team_short"], "CLB")
+            self.assertEqual(xi_by_name["FwdAce"]["opponent_short"], "CLA")
+            self.assertIs(xi_by_name["FwdAce"]["is_home"], False)
+
+            # Play Along XI + bench players carry the new fields
+            pa_xi = {p["name"]: p for p in pa["latest_decision"]["xi"]}
+            pa_bench = {p["name"]: p for p in pa["latest_decision"]["bench"]}
+            self.assertEqual(pa_xi["MidStar"]["team_short"], "CLA")
+            self.assertEqual(len(pa_xi["MidStar"]["fixture_list"]), 2)
+            self.assertEqual(pa_bench["GkTwo"]["team_short"], "CLB")
+            self.assertEqual(pa_bench["GkTwo"]["opponent_short"], "CLA")
+            self.assertIs(pa_bench["GkTwo"]["is_home"], False)
+            self.assertEqual(pa_bench["DefThree"]["team_short"], "CLC")
+            self.assertEqual(pa_bench["DefThree"]["opponent_short"], "CLE")
+            self.assertIs(pa_bench["DefThree"]["is_home"], True)
+
+            # Privacy guard still passes across all exported JSON files
+            for fname, path in written.items():
+                raw_text = path.read_text(encoding="utf-8")
+                _assert_no_private_keys(json.loads(raw_text), path=fname)
+                for bad in FORBIDDEN_EXPORT_KEYS:
+                    self.assertNotIn(f'"{bad}"', raw_text.lower())
+
 
 if __name__ == "__main__":
     unittest.main()

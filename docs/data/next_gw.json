@@ -5,7 +5,7 @@
   "season": "2026-27",
   "deadline": "2026-12-29T18:00:00Z",
   "data_cutoff": 16,
-  "generated_at": "2026-12-26T18:46:55.451386+00:00",
+  "generated_at": "2026-12-29T00:04:14.895375+00:00",
   "players": [
     {
       "name": "Manzambi",
@@ -20,7 +20,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Liverpool",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "AVL",
+      "opponent_short": "LIV",
+      "is_home": true
     },
     {
       "name": "Welbeck",
@@ -35,7 +38,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Ipswich Town",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CHE",
+      "opponent_short": "IPS",
+      "is_home": false
     },
     {
       "name": "Silva",
@@ -50,7 +56,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Havertz",
@@ -65,7 +74,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "N.Jackson",
@@ -80,7 +92,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Liverpool",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "AVL",
+      "opponent_short": "LIV",
+      "is_home": true
     },
     {
       "name": "Jacquet",
@@ -95,7 +110,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Aston Villa",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LIV",
+      "opponent_short": "AVL",
+      "is_home": false
     },
     {
       "name": "Thiago",
@@ -110,7 +128,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "B.Fernandes",
@@ -125,7 +146,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Hill",
@@ -140,7 +164,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Osorio",
@@ -155,7 +182,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Bournemouth",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CRY",
+      "opponent_short": "BOU",
+      "is_home": true
     },
     {
       "name": "Gvardiol",
@@ -170,7 +200,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Everton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MCI",
+      "opponent_short": "EVE",
+      "is_home": false
     },
     {
       "name": "Barnes",
@@ -185,7 +218,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "Gomez",
@@ -200,7 +236,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "Barry",
@@ -215,7 +254,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "Neto",
@@ -230,7 +272,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Ipswich Town",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CHE",
+      "opponent_short": "IPS",
+      "is_home": false
     },
     {
       "name": "Gabriel",
@@ -245,7 +290,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Evanilson",
@@ -260,7 +308,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Horníček",
@@ -275,7 +326,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "Calvert-Lewin",
@@ -290,7 +344,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Hull City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LEE",
+      "opponent_short": "HUL",
+      "is_home": false
     },
     {
       "name": "Kerkez",
@@ -305,7 +362,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Aston Villa",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LIV",
+      "opponent_short": "AVL",
+      "is_home": false
     },
     {
       "name": "O.Dango",
@@ -320,7 +380,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "Van den Berg",
@@ -335,7 +398,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "Maatsen",
@@ -350,7 +416,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Liverpool",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "AVL",
+      "opponent_short": "LIV",
+      "is_home": true
     },
     {
       "name": "Haaland",
@@ -365,7 +434,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Everton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MCI",
+      "opponent_short": "EVE",
+      "is_home": false
     },
     {
       "name": "Alysson",
@@ -380,7 +452,10 @@
       "status": "d",
       "news": "Unspecified injury - 75% chance of playing",
       "fixtures": "H vs Liverpool",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "AVL",
+      "opponent_short": "LIV",
+      "is_home": true
     },
     {
       "name": "Smith",
@@ -395,7 +470,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Hume",
@@ -410,7 +488,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Man Utd",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "SUN",
+      "opponent_short": "MUN",
+      "is_home": false
     },
     {
       "name": "Van Hecke",
@@ -425,7 +506,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Thomas-Asante",
@@ -440,7 +524,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Ampadu",
@@ -455,7 +542,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Hull City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LEE",
+      "opponent_short": "HUL",
+      "is_home": false
     },
     {
       "name": "Kluivert",
@@ -470,7 +560,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Vuskovic",
@@ -485,7 +578,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "Adams",
@@ -500,7 +596,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Mukiele",
@@ -515,7 +614,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Man Utd",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "SUN",
+      "opponent_short": "MUN",
+      "is_home": false
     },
     {
       "name": "Yeremy",
@@ -530,7 +632,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Bournemouth",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CRY",
+      "opponent_short": "BOU",
+      "is_home": true
     },
     {
       "name": "Kudus",
@@ -545,7 +650,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Dewsbury-Hall",
@@ -560,7 +668,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "Maddison",
@@ -575,7 +686,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Tavernier",
@@ -590,7 +704,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Tzolakis",
@@ -605,7 +722,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Leeds",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "HUL",
+      "opponent_short": "LEE",
+      "is_home": true
     },
     {
       "name": "O'Nien",
@@ -620,7 +740,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Man Utd",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "SUN",
+      "opponent_short": "MUN",
+      "is_home": false
     },
     {
       "name": "Garner",
@@ -635,7 +758,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "Wirtz",
@@ -650,7 +776,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Aston Villa",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LIV",
+      "opponent_short": "AVL",
+      "is_home": false
     },
     {
       "name": "Fernandez-Pardo",
@@ -665,7 +794,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "White",
@@ -680,7 +812,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Solanke",
@@ -695,7 +830,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Pau",
@@ -710,7 +848,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Liverpool",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "AVL",
+      "opponent_short": "LIV",
+      "is_home": true
     },
     {
       "name": "Van de Ven",
@@ -725,7 +866,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Rogers",
@@ -740,7 +884,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Ipswich Town",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CHE",
+      "opponent_short": "IPS",
+      "is_home": false
     },
     {
       "name": "João Pedro",
@@ -755,7 +902,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Ipswich Town",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CHE",
+      "opponent_short": "IPS",
+      "is_home": false
     },
     {
       "name": "Verbruggen",
@@ -770,7 +920,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "Caicedo",
@@ -785,7 +938,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Ipswich Town",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CHE",
+      "opponent_short": "IPS",
+      "is_home": false
     },
     {
       "name": "Kamara",
@@ -800,7 +956,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Liverpool",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "AVL",
+      "opponent_short": "LIV",
+      "is_home": true
     },
     {
       "name": "Boscagli",
@@ -815,7 +974,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "Ahoka",
@@ -830,7 +992,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Man Utd",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "SUN",
+      "opponent_short": "MUN",
+      "is_home": false
     },
     {
       "name": "Doku",
@@ -845,7 +1010,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Everton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MCI",
+      "opponent_short": "EVE",
+      "is_home": false
     },
     {
       "name": "Ajer",
@@ -860,7 +1028,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "Khusanov",
@@ -875,7 +1046,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Everton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MCI",
+      "opponent_short": "EVE",
+      "is_home": false
     },
     {
       "name": "Groß",
@@ -890,7 +1064,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "Struijk",
@@ -905,7 +1082,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "Harwood-Bellis",
@@ -920,7 +1100,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Liverpool",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "AVL",
+      "opponent_short": "LIV",
+      "is_home": true
     },
     {
       "name": "Rice",
@@ -935,7 +1118,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Hall",
@@ -950,7 +1136,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "Bassey",
@@ -965,7 +1154,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Suzuki",
@@ -980,7 +1172,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Liverpool",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "AVL",
+      "opponent_short": "LIV",
+      "is_home": true
     },
     {
       "name": "Tzolis",
@@ -995,7 +1190,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Florentino",
@@ -1010,7 +1208,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Ndiaye",
@@ -1025,7 +1226,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Everton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MCI",
+      "opponent_short": "EVE",
+      "is_home": false
     },
     {
       "name": "Anderson",
@@ -1040,7 +1244,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Everton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MCI",
+      "opponent_short": "EVE",
+      "is_home": false
     },
     {
       "name": "J.Murphy",
@@ -1055,7 +1262,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "McGinn",
@@ -1070,7 +1280,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Liverpool",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "AVL",
+      "opponent_short": "LIV",
+      "is_home": true
     },
     {
       "name": "Gibbs-White",
@@ -1085,7 +1298,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "Disasi",
@@ -1100,7 +1316,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Bournemouth",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CRY",
+      "opponent_short": "BOU",
+      "is_home": true
     },
     {
       "name": "Mfuni",
@@ -1115,7 +1334,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Palmer",
@@ -1130,7 +1352,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Ipswich Town",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CHE",
+      "opponent_short": "IPS",
+      "is_home": false
     },
     {
       "name": "Petrović",
@@ -1145,7 +1370,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "De Cuyper",
@@ -1160,7 +1388,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "Wharton",
@@ -1175,7 +1406,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Bournemouth",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CRY",
+      "opponent_short": "BOU",
+      "is_home": true
     },
     {
       "name": "Ødegaard",
@@ -1190,7 +1424,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Enzo",
@@ -1205,7 +1442,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Everton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MCI",
+      "opponent_short": "EVE",
+      "is_home": false
     },
     {
       "name": "Affengruber",
@@ -1220,7 +1460,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Lewis-Potter",
@@ -1235,7 +1478,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "Berge",
@@ -1250,7 +1496,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Janelt",
@@ -1265,7 +1514,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "Enciso",
@@ -1280,7 +1532,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Richards",
@@ -1295,7 +1550,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Bournemouth",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CRY",
+      "opponent_short": "BOU",
+      "is_home": true
     },
     {
       "name": "Anthony",
@@ -1310,7 +1568,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "Estêvão",
@@ -1325,7 +1586,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Ipswich Town",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CHE",
+      "opponent_short": "IPS",
+      "is_home": false
     },
     {
       "name": "Belloumi",
@@ -1340,7 +1604,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Leeds",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "HUL",
+      "opponent_short": "LEE",
+      "is_home": true
     },
     {
       "name": "Fernandes",
@@ -1355,7 +1622,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Slater",
@@ -1370,7 +1640,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Leeds",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "HUL",
+      "opponent_short": "LEE",
+      "is_home": true
     },
     {
       "name": "L.Miley",
@@ -1385,7 +1658,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "Isak",
@@ -1400,7 +1676,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Aston Villa",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LIV",
+      "opponent_short": "AVL",
+      "is_home": false
     },
     {
       "name": "Sels",
@@ -1415,7 +1694,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "van Ewijk",
@@ -1430,7 +1712,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Charles",
@@ -1445,7 +1730,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Ajayi",
@@ -1460,7 +1748,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Leeds",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "HUL",
+      "opponent_short": "LEE",
+      "is_home": true
     },
     {
       "name": "Tonali",
@@ -1475,7 +1766,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Delap",
@@ -1490,7 +1784,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "Rushworth",
@@ -1505,7 +1802,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Mac Allister",
@@ -1520,7 +1820,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Aston Villa",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LIV",
+      "opponent_short": "AVL",
+      "is_home": false
     },
     {
       "name": "Dalot",
@@ -1535,7 +1838,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Pedro Porro",
@@ -1550,7 +1856,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Longstaff",
@@ -1565,7 +1874,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Hull City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LEE",
+      "opponent_short": "HUL",
+      "is_home": false
     },
     {
       "name": "Thomas",
@@ -1580,7 +1892,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Mendy",
@@ -1595,7 +1910,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Leeds",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "HUL",
+      "opponent_short": "LEE",
+      "is_home": true
     },
     {
       "name": "Schlager",
@@ -1610,7 +1928,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "Szoboszlai",
@@ -1625,7 +1946,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Aston Villa",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LIV",
+      "opponent_short": "AVL",
+      "is_home": false
     },
     {
       "name": "Thiaw",
@@ -1640,7 +1964,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "Tete",
@@ -1655,7 +1982,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Mbeumo",
@@ -1670,7 +2000,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Muharemović",
@@ -1685,7 +2018,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Hull City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LEE",
+      "opponent_short": "HUL",
+      "is_home": false
     },
     {
       "name": "Elvedi",
@@ -1700,7 +2036,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Hull City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LEE",
+      "opponent_short": "HUL",
+      "is_home": false
     },
     {
       "name": "Danso",
@@ -1715,7 +2054,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Man Utd",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "SUN",
+      "opponent_short": "MUN",
+      "is_home": false
     },
     {
       "name": "Bruno G.",
@@ -1730,7 +2072,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "O'Shea",
@@ -1745,7 +2090,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Sakamoto",
@@ -1760,7 +2108,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Kamada",
@@ -1775,7 +2126,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Bournemouth",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CRY",
+      "opponent_short": "BOU",
+      "is_home": true
     },
     {
       "name": "Lerma",
@@ -1790,7 +2144,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Bournemouth",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CRY",
+      "opponent_short": "BOU",
+      "is_home": true
     },
     {
       "name": "Mingueza",
@@ -1805,7 +2162,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Bournemouth",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CRY",
+      "opponent_short": "BOU",
+      "is_home": true
     },
     {
       "name": "Reinildo",
@@ -1820,7 +2180,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Man Utd",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "SUN",
+      "opponent_short": "MUN",
+      "is_home": false
     },
     {
       "name": "Andrés",
@@ -1835,7 +2198,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "F.Kadıoğlu",
@@ -1850,7 +2216,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "Nyoni",
@@ -1865,7 +2234,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Aston Villa",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LIV",
+      "opponent_short": "AVL",
+      "is_home": false
     },
     {
       "name": "Acheampong",
@@ -1880,7 +2252,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Ipswich Town",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CHE",
+      "opponent_short": "IPS",
+      "is_home": false
     },
     {
       "name": "Diomande",
@@ -1895,7 +2270,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "Madueke",
@@ -1910,7 +2288,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Branthwaite",
@@ -1925,7 +2306,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "Ouattara",
@@ -1940,7 +2324,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Torp",
@@ -1955,7 +2342,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "George",
@@ -1970,7 +2360,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "Cash",
@@ -1985,7 +2378,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Liverpool",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "AVL",
+      "opponent_short": "LIV",
+      "is_home": true
     },
     {
       "name": "Muñoz",
@@ -2000,7 +2396,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "Kayode",
@@ -2015,7 +2414,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "Trafford",
@@ -2030,7 +2432,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Hull City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LEE",
+      "opponent_short": "HUL",
+      "is_home": false
     },
     {
       "name": "Willock",
@@ -2045,7 +2450,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "Rudoni",
@@ -2060,7 +2468,10 @@
       "status": "d",
       "news": "Shoulder injury - 75% chance of playing",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Ndoye",
@@ -2075,7 +2486,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "Donnarumma",
@@ -2090,7 +2504,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Everton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MCI",
+      "opponent_short": "EVE",
+      "is_home": false
     },
     {
       "name": "Gourna-Douath",
@@ -2105,7 +2522,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Leeds",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "HUL",
+      "opponent_short": "LEE",
+      "is_home": true
     },
     {
       "name": "Iwobi",
@@ -2120,7 +2540,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Bogle",
@@ -2135,7 +2558,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Hull City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LEE",
+      "opponent_short": "HUL",
+      "is_home": false
     },
     {
       "name": "J.Ramsey",
@@ -2150,7 +2576,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "Guéhi",
@@ -2165,7 +2594,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Everton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MCI",
+      "opponent_short": "EVE",
+      "is_home": false
     },
     {
       "name": "Konsa",
@@ -2180,7 +2612,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Roefs",
@@ -2195,7 +2630,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Man Utd",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "SUN",
+      "opponent_short": "MUN",
+      "is_home": false
     },
     {
       "name": "Rashford",
@@ -2210,7 +2648,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Hamer",
@@ -2225,7 +2666,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Kostoulas",
@@ -2240,7 +2684,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "Kinsky",
@@ -2255,7 +2702,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Wilson",
@@ -2270,7 +2720,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Hull City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LEE",
+      "opponent_short": "HUL",
+      "is_home": false
     },
     {
       "name": "Greaves",
@@ -2285,7 +2738,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Robertson",
@@ -2300,7 +2756,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Jair Cunha",
@@ -2315,7 +2774,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "Rayan",
@@ -2330,7 +2792,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Sadiki",
@@ -2345,7 +2810,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Man Utd",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "SUN",
+      "opponent_short": "MUN",
+      "is_home": false
     },
     {
       "name": "Rúben",
@@ -2360,7 +2828,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Everton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MCI",
+      "opponent_short": "EVE",
+      "is_home": false
     },
     {
       "name": "Martinez",
@@ -2375,7 +2846,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Ipswich Town",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CHE",
+      "opponent_short": "IPS",
+      "is_home": false
     },
     {
       "name": "Crooks",
@@ -2390,7 +2864,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Leeds",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "HUL",
+      "opponent_short": "LEE",
+      "is_home": true
     },
     {
       "name": "Lavia",
@@ -2405,7 +2882,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Ipswich Town",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CHE",
+      "opponent_short": "IPS",
+      "is_home": false
     },
     {
       "name": "Justin",
@@ -2420,7 +2900,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Hull City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LEE",
+      "opponent_short": "HUL",
+      "is_home": false
     },
     {
       "name": "Muniz",
@@ -2435,7 +2918,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Cherki",
@@ -2450,7 +2936,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Everton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MCI",
+      "opponent_short": "EVE",
+      "is_home": false
     },
     {
       "name": "Hinshelwood",
@@ -2465,7 +2954,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "Tielemans",
@@ -2480,7 +2972,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Pinnock",
@@ -2495,7 +2990,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Gakpo",
@@ -2510,7 +3008,10 @@
       "status": "d",
       "news": "Unspecified injury - 75% chance of playing",
       "fixtures": "A vs Aston Villa",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LIV",
+      "opponent_short": "AVL",
+      "is_home": false
     },
     {
       "name": "Mainoo",
@@ -2525,7 +3026,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Lammens",
@@ -2540,7 +3044,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Maguire",
@@ -2555,7 +3062,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Armstrong",
@@ -2570,7 +3080,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "Matusiwa",
@@ -2585,7 +3098,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "A.Becker",
@@ -2600,7 +3116,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Aston Villa",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LIV",
+      "opponent_short": "AVL",
+      "is_home": false
     },
     {
       "name": "Pickford",
@@ -2615,7 +3134,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "Mykolenko",
@@ -2630,7 +3152,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "Tanaka",
@@ -2645,7 +3170,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Hull City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LEE",
+      "opponent_short": "HUL",
+      "is_home": false
     },
     {
       "name": "Henderson",
@@ -2660,7 +3188,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Bournemouth",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CRY",
+      "opponent_short": "BOU",
+      "is_home": true
     },
     {
       "name": "M.Sangaré",
@@ -2675,7 +3206,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "I.Sangaré",
@@ -2690,7 +3224,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "Gonzalo",
@@ -2705,7 +3242,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Barcola",
@@ -2720,7 +3260,10 @@
       "status": "d",
       "news": "Unspecified injury - 75% chance of playing",
       "fixtures": "A vs Aston Villa",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LIV",
+      "opponent_short": "AVL",
+      "is_home": false
     },
     {
       "name": "Fatawu",
@@ -2735,7 +3278,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Tarkowski",
@@ -2750,7 +3296,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "Ayari",
@@ -2765,7 +3314,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "Leno",
@@ -2780,7 +3332,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Cherif",
@@ -2795,7 +3350,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Walton",
@@ -2810,7 +3368,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "O'Brien",
@@ -2825,7 +3386,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "Clarke",
@@ -2840,7 +3404,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Egan",
@@ -2855,7 +3422,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Leeds",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "HUL",
+      "opponent_short": "LEE",
+      "is_home": true
     },
     {
       "name": "Mazraoui",
@@ -2870,7 +3440,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Raya",
@@ -2885,7 +3458,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Ansah",
@@ -2900,7 +3476,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Leeds",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "HUL",
+      "opponent_short": "LEE",
+      "is_home": true
     },
     {
       "name": "Flemming",
@@ -2915,7 +3494,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "James",
@@ -2930,7 +3512,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Hull City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LEE",
+      "opponent_short": "HUL",
+      "is_home": false
     },
     {
       "name": "Adli",
@@ -2945,7 +3530,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Norton-Cuffy",
@@ -2960,7 +3548,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Leeds",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "HUL",
+      "opponent_short": "LEE",
+      "is_home": true
     },
     {
       "name": "Shaw",
@@ -2975,7 +3566,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Schade",
@@ -2990,7 +3584,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "Eze",
@@ -3005,7 +3602,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Castagne",
@@ -3020,7 +3620,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Marmoush",
@@ -3035,7 +3638,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Dorgu",
@@ -3050,7 +3656,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "N.Gonzalez",
@@ -3065,7 +3674,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "Meunier",
@@ -3080,7 +3692,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Man Utd",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "SUN",
+      "opponent_short": "MUN",
+      "is_home": false
     },
     {
       "name": "Joelinton",
@@ -3095,7 +3710,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "Igor Jesus",
@@ -3110,7 +3728,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "Andrey Santos",
@@ -3125,7 +3746,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Dibling",
@@ -3140,7 +3764,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "Diop",
@@ -3155,7 +3782,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Grealish",
@@ -3170,7 +3800,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "Hincapie",
@@ -3185,7 +3818,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Diarra",
@@ -3200,7 +3836,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Man Utd",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "SUN",
+      "opponent_short": "MUN",
+      "is_home": false
     },
     {
       "name": "Röhl",
@@ -3215,7 +3854,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "Mbaye",
@@ -3230,7 +3872,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Liverpool",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "AVL",
+      "opponent_short": "LIV",
+      "is_home": true
     },
     {
       "name": "Cunha",
@@ -3245,7 +3890,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Buendía",
@@ -3260,7 +3908,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Liverpool",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "AVL",
+      "opponent_short": "LIV",
+      "is_home": true
     },
     {
       "name": "Yates",
@@ -3275,7 +3926,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "Munoz",
@@ -3290,7 +3944,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Aston Villa",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LIV",
+      "opponent_short": "AVL",
+      "is_home": false
     },
     {
       "name": "Maeda",
@@ -3305,7 +3962,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Akpom",
@@ -3320,7 +3980,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Scott",
@@ -3335,7 +3998,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Chavarria",
@@ -3350,7 +4016,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Ipswich Town",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CHE",
+      "opponent_short": "IPS",
+      "is_home": false
     },
     {
       "name": "McNeil",
@@ -3365,7 +4034,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Bournemouth",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CRY",
+      "opponent_short": "BOU",
+      "is_home": true
     },
     {
       "name": "J.Timber",
@@ -3380,7 +4052,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Isidor",
@@ -3395,7 +4070,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Man Utd",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "SUN",
+      "opponent_short": "MUN",
+      "is_home": false
     },
     {
       "name": "Cook",
@@ -3410,7 +4088,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Yarmoliuk",
@@ -3425,7 +4106,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "Netz",
@@ -3440,7 +4124,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "Emersonn",
@@ -3455,7 +4142,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Herrington",
@@ -3470,7 +4160,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Leeds",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "HUL",
+      "opponent_short": "LEE",
+      "is_home": true
     },
     {
       "name": "Tel",
@@ -3485,7 +4178,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Thomas",
@@ -3500,7 +4196,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Leeds",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "HUL",
+      "opponent_short": "LEE",
+      "is_home": true
     },
     {
       "name": "Elanga",
@@ -3515,7 +4214,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "Milenković",
@@ -3530,7 +4232,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "Gboho",
@@ -3545,7 +4250,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Onyeka",
@@ -3560,7 +4268,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Bouaddi",
@@ -3575,7 +4286,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Everton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MCI",
+      "opponent_short": "EVE",
+      "is_home": false
     },
     {
       "name": "Hackney",
@@ -3590,7 +4304,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "Jensen",
@@ -3605,7 +4322,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "Kroupi.Jr",
@@ -3620,7 +4340,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Mount",
@@ -3635,7 +4358,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Tutierov",
@@ -3650,7 +4376,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Man Utd",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "SUN",
+      "opponent_short": "MUN",
+      "is_home": false
     },
     {
       "name": "Gusto",
@@ -3665,7 +4394,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Ipswich Town",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CHE",
+      "opponent_short": "IPS",
+      "is_home": false
     },
     {
       "name": "Amenda",
@@ -3680,7 +4412,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Foden",
@@ -3695,7 +4430,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Everton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MCI",
+      "opponent_short": "EVE",
+      "is_home": false
     },
     {
       "name": "Valdimarsson",
@@ -3710,7 +4448,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "N.Williams",
@@ -3725,7 +4466,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "Udogie",
@@ -3740,7 +4484,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Georginio",
@@ -3755,7 +4502,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "Zirkzee",
@@ -3770,7 +4520,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "O'Reilly",
@@ -3785,7 +4538,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Everton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MCI",
+      "opponent_short": "EVE",
+      "is_home": false
     },
     {
       "name": "Ngumoha",
@@ -3800,7 +4556,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Aston Villa",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LIV",
+      "opponent_short": "AVL",
+      "is_home": false
     },
     {
       "name": "Murillo",
@@ -3815,7 +4574,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "Matheus N.",
@@ -3830,7 +4592,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Everton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MCI",
+      "opponent_short": "EVE",
+      "is_home": false
     },
     {
       "name": "Cairney",
@@ -3845,7 +4610,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Nketiah",
@@ -3860,7 +4628,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Bournemouth",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CRY",
+      "opponent_short": "BOU",
+      "is_home": true
     },
     {
       "name": "Diouf",
@@ -3875,7 +4646,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "Cho",
@@ -3890,7 +4664,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Leeds",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "HUL",
+      "opponent_short": "LEE",
+      "is_home": true
     },
     {
       "name": "Diakité",
@@ -3905,7 +4682,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Williams-Barnett",
@@ -3920,7 +4700,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Minteh",
@@ -3935,7 +4718,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "Merino",
@@ -3950,7 +4736,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Semenyo",
@@ -3965,7 +4754,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Everton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MCI",
+      "opponent_short": "EVE",
+      "is_home": false
     },
     {
       "name": "Madjo",
@@ -3980,7 +4772,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Liverpool",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "AVL",
+      "opponent_short": "LIV",
+      "is_home": true
     },
     {
       "name": "Botman",
@@ -3995,7 +4790,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "Yirenkyi",
@@ -4010,7 +4808,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Gomez",
@@ -4025,7 +4826,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Aston Villa",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LIV",
+      "opponent_short": "AVL",
+      "is_home": false
     },
     {
       "name": "Kevin",
@@ -4040,7 +4844,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Ángel",
@@ -4055,7 +4862,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Osula",
@@ -4070,7 +4880,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "Gray",
@@ -4085,7 +4898,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Brooks",
@@ -4100,7 +4916,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Hudson-Odoi",
@@ -4115,7 +4934,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "Gyökeres",
@@ -4130,7 +4952,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Damsgaard",
@@ -4145,7 +4970,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "Canvot",
@@ -4160,7 +4988,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Bournemouth",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CRY",
+      "opponent_short": "BOU",
+      "is_home": true
     },
     {
       "name": "Lukić",
@@ -4175,7 +5006,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Andersen",
@@ -4190,7 +5024,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Mings",
@@ -4205,7 +5042,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Liverpool",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "AVL",
+      "opponent_short": "LIV",
+      "is_home": true
     },
     {
       "name": "Costinha",
@@ -4220,7 +5060,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "Barco",
@@ -4235,7 +5078,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Ipswich Town",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CHE",
+      "opponent_short": "IPS",
+      "is_home": false
     },
     {
       "name": "Bentancur",
@@ -4250,7 +5096,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Burn",
@@ -4265,7 +5114,10 @@
       "status": "d",
       "news": "Ankle injury - 50% chance of playing",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "Christie",
@@ -4280,7 +5132,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Okafor",
@@ -4295,7 +5150,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Hull City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LEE",
+      "opponent_short": "HUL",
+      "is_home": false
     },
     {
       "name": "Robinson",
@@ -4310,7 +5168,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Bergvall",
@@ -4325,7 +5186,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Lacey",
@@ -4340,7 +5204,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Gudmundsson",
@@ -4355,7 +5222,10 @@
       "status": "d",
       "news": "Groin injury - 50% chance of playing",
       "fixtures": "A vs Hull City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LEE",
+      "opponent_short": "HUL",
+      "is_home": false
     },
     {
       "name": "Barkley",
@@ -4370,7 +5240,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Liverpool",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "AVL",
+      "opponent_short": "LIV",
+      "is_home": true
     },
     {
       "name": "Grimes",
@@ -4385,7 +5258,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Strand Larsen",
@@ -4400,7 +5276,10 @@
       "status": "d",
       "news": "Ankle injury - 75% chance of playing",
       "fixtures": "H vs Bournemouth",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CRY",
+      "opponent_short": "BOU",
+      "is_home": true
     },
     {
       "name": "Bamba",
@@ -4415,7 +5294,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "Palacios",
@@ -4430,7 +5312,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Henderson",
@@ -4445,7 +5330,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Ipswich Town",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CHE",
+      "opponent_short": "IPS",
+      "is_home": false
     },
     {
       "name": "Bard",
@@ -4460,7 +5348,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Hull City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LEE",
+      "opponent_short": "HUL",
+      "is_home": false
     },
     {
       "name": "Nmecha",
@@ -4475,7 +5366,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Hull City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LEE",
+      "opponent_short": "HUL",
+      "is_home": false
     },
     {
       "name": "Amad",
@@ -4490,7 +5384,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Calafiori",
@@ -4505,7 +5402,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Kulusevski",
@@ -4520,7 +5420,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "Johnson",
@@ -4535,7 +5438,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "Rigg",
@@ -4550,7 +5456,10 @@
       "status": "d",
       "news": "Unspecified injury - 75% chance of playing",
       "fixtures": "A vs Man Utd",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "SUN",
+      "opponent_short": "MUN",
+      "is_home": false
     },
     {
       "name": "Frimpong",
@@ -4565,7 +5474,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Aston Villa",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LIV",
+      "opponent_short": "AVL",
+      "is_home": false
     },
     {
       "name": "Guessand",
@@ -4580,7 +5492,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Bournemouth",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CRY",
+      "opponent_short": "BOU",
+      "is_home": true
     },
     {
       "name": "Dasilva",
@@ -4595,7 +5510,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Davis",
@@ -4610,7 +5528,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Khalaili",
@@ -4625,7 +5546,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Bournemouth",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CRY",
+      "opponent_short": "BOU",
+      "is_home": true
     },
     {
       "name": "Wan-Bissaka",
@@ -4640,7 +5564,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Liverpool",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "AVL",
+      "opponent_short": "LIV",
+      "is_home": true
     },
     {
       "name": "Palestra",
@@ -4655,7 +5582,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Ipswich Town",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CHE",
+      "opponent_short": "IPS",
+      "is_home": false
     },
     {
       "name": "Zepa",
@@ -4670,7 +5600,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Koumas",
@@ -4685,7 +5618,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Aston Villa",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LIV",
+      "opponent_short": "AVL",
+      "is_home": false
     },
     {
       "name": "Gelhardt",
@@ -4700,7 +5636,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Leeds",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "HUL",
+      "opponent_short": "LEE",
+      "is_home": true
     },
     {
       "name": "Carvalho",
@@ -4715,7 +5654,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "Heaven",
@@ -4730,7 +5672,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Larsson",
@@ -4745,7 +5690,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Senesi",
@@ -4760,7 +5708,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brighton",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "TOT",
+      "opponent_short": "BHA",
+      "is_home": true
     },
     {
       "name": "J.Angulo",
@@ -4775,7 +5726,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Man Utd",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "SUN",
+      "opponent_short": "MUN",
+      "is_home": false
     },
     {
       "name": "Stach",
@@ -4790,7 +5744,10 @@
       "status": "d",
       "news": "Knock - 50% chance of playing",
       "fixtures": "A vs Hull City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "LEE",
+      "opponent_short": "HUL",
+      "is_home": false
     },
     {
       "name": "Lewis-Skelly",
@@ -4805,7 +5762,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Núñez",
@@ -4820,7 +5780,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Dedić",
@@ -4835,7 +5798,10 @@
       "status": "d",
       "news": "Hamstring injury - 75% chance of playing",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     },
     {
       "name": "Jocelin.T",
@@ -4850,7 +5816,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Man Utd",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "SUN",
+      "opponent_short": "MUN",
+      "is_home": false
     },
     {
       "name": "Rodríguez",
@@ -4865,7 +5834,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Fofana",
@@ -4880,7 +5852,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Man Utd",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "SUN",
+      "opponent_short": "MUN",
+      "is_home": false
     },
     {
       "name": "Saliba",
@@ -4895,7 +5870,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Kipré",
@@ -4910,7 +5888,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Wieffer",
@@ -4925,7 +5906,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "Mason-Clark",
@@ -4940,7 +5924,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Brentford",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "COV",
+      "opponent_short": "BRE",
+      "is_home": true
     },
     {
       "name": "Keane",
@@ -4955,7 +5942,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "Fofana",
@@ -4970,7 +5960,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Ipswich Town",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "CHE",
+      "opponent_short": "IPS",
+      "is_home": false
     },
     {
       "name": "De Ligt",
@@ -4985,7 +5978,10 @@
       "status": "d",
       "news": "Unspecified injury - 75% chance of playing",
       "fixtures": "H vs Sunderland",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "MUN",
+      "opponent_short": "SUN",
+      "is_home": true
     },
     {
       "name": "Kelleher",
@@ -5000,7 +5996,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Coventry City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BRE",
+      "opponent_short": "COV",
+      "is_home": false
     },
     {
       "name": "Zubimendi",
@@ -5015,7 +6014,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Hjertø-Dahl",
@@ -5030,7 +6032,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Leeds",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "HUL",
+      "opponent_short": "LEE",
+      "is_home": true
     },
     {
       "name": "Giles",
@@ -5045,7 +6050,10 @@
       "status": "d",
       "news": "Calf injury - 50% chance of playing",
       "fixtures": "H vs Leeds",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "HUL",
+      "opponent_short": "LEE",
+      "is_home": true
     },
     {
       "name": "Mehmeti",
@@ -5060,7 +6068,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Dowman",
@@ -5075,7 +6086,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Fulham",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "ARS",
+      "opponent_short": "FUL",
+      "is_home": false
     },
     {
       "name": "Gannon-Doak",
@@ -5090,7 +6104,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Crystal Palace",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BOU",
+      "opponent_short": "CRY",
+      "is_home": false
     },
     {
       "name": "Osman",
@@ -5105,7 +6122,10 @@
       "status": "a",
       "news": "",
       "fixtures": "A vs Spurs",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "BHA",
+      "opponent_short": "TOT",
+      "is_home": false
     },
     {
       "name": "Philogene",
@@ -5120,7 +6140,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Chelsea",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "IPS",
+      "opponent_short": "CHE",
+      "is_home": true
     },
     {
       "name": "Alcaraz",
@@ -5135,7 +6158,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Man City",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "EVE",
+      "opponent_short": "MCI",
+      "is_home": true
     },
     {
       "name": "McAtee",
@@ -5150,7 +6176,10 @@
       "status": "d",
       "news": "Hamstring injury - 75% chance of playing",
       "fixtures": "A vs Newcastle",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NFO",
+      "opponent_short": "NEW",
+      "is_home": false
     },
     {
       "name": "J.Cuenca",
@@ -5165,7 +6194,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Arsenal",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "FUL",
+      "opponent_short": "ARS",
+      "is_home": true
     },
     {
       "name": "Touré",
@@ -5180,7 +6212,10 @@
       "status": "a",
       "news": "",
       "fixtures": "H vs Nott'm Forest",
-      "n_fixtures": 1
+      "n_fixtures": 1,
+      "team_short": "NEW",
+      "opponent_short": "NFO",
+      "is_home": true
     }
   ]
 }
