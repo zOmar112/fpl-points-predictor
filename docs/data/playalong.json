@@ -1,8 +1,196 @@
 {
-  "has_data": false,
+  "has_data": true,
   "is_paper_team": true,
   "n_settled_gws": 0,
   "per_gw": [],
   "ci_vs_last5": null,
-  "latest_decision": null
+  "latest_decision": {
+    "gameweek": 18,
+    "formation": "5-2-3",
+    "timestamp_utc": "2026-12-29T12:48:37.236246+00:00",
+    "deadline_time_utc": "2026-12-29T18:00:00Z",
+    "reason": "Initial start GW 18 lineup from init squad (0 transfers; 1 FT next GW)",
+    "hit_cost": 0,
+    "expected_xi_points": 58.94,
+    "captain": "Havertz",
+    "vice_captain": "Calvert-Lewin",
+    "transfers_out": [],
+    "transfers_in": [],
+    "xi": [
+      {
+        "name": "Kinsky",
+        "position": "GK",
+        "team": "Spurs",
+        "price": 4.5,
+        "expected_points": 4.93,
+        "is_captain": false,
+        "is_vice_captain": false,
+        "team_short": "TOT",
+        "opponent_short": "BHA",
+        "is_home": true
+      },
+      {
+        "name": "Elvedi",
+        "position": "DEF",
+        "team": "Leeds",
+        "price": 4.5,
+        "expected_points": 4.96,
+        "is_captain": false,
+        "is_vice_captain": false,
+        "team_short": "LEE",
+        "opponent_short": "HUL",
+        "is_home": false
+      },
+      {
+        "name": "Bogle",
+        "position": "DEF",
+        "team": "Leeds",
+        "price": 4.9,
+        "expected_points": 4.94,
+        "is_captain": false,
+        "is_vice_captain": false,
+        "team_short": "LEE",
+        "opponent_short": "HUL",
+        "is_home": false
+      },
+      {
+        "name": "Van den Berg",
+        "position": "DEF",
+        "team": "Brentford",
+        "price": 4.9,
+        "expected_points": 4.8,
+        "is_captain": false,
+        "is_vice_captain": false,
+        "team_short": "BRE",
+        "opponent_short": "COV",
+        "is_home": false
+      },
+      {
+        "name": "Ajayi",
+        "position": "DEF",
+        "team": "Hull City",
+        "price": 4.2,
+        "expected_points": 4.72,
+        "is_captain": false,
+        "is_vice_captain": false,
+        "team_short": "HUL",
+        "opponent_short": "LEE",
+        "is_home": true
+      },
+      {
+        "name": "De Cuyper",
+        "position": "DEF",
+        "team": "Brighton",
+        "price": 5.8,
+        "expected_points": 4.56,
+        "is_captain": false,
+        "is_vice_captain": false,
+        "team_short": "BHA",
+        "opponent_short": "TOT",
+        "is_home": false
+      },
+      {
+        "name": "Barnes",
+        "position": "MID",
+        "team": "Newcastle",
+        "price": 6.7,
+        "expected_points": 5.09,
+        "is_captain": false,
+        "is_vice_captain": false,
+        "team_short": "NEW",
+        "opponent_short": "NFO",
+        "is_home": true
+      },
+      {
+        "name": "Manzambi",
+        "position": "MID",
+        "team": "Aston Villa",
+        "price": 6.3,
+        "expected_points": 4.46,
+        "is_captain": false,
+        "is_vice_captain": false,
+        "team_short": "AVL",
+        "opponent_short": "LIV",
+        "is_home": true
+      },
+      {
+        "name": "Havertz",
+        "position": "FWD",
+        "team": "Arsenal",
+        "price": 7.5,
+        "expected_points": 5.18,
+        "is_captain": true,
+        "is_vice_captain": false,
+        "team_short": "ARS",
+        "opponent_short": "FUL",
+        "is_home": false
+      },
+      {
+        "name": "Calvert-Lewin",
+        "position": "FWD",
+        "team": "Leeds",
+        "price": 6.5,
+        "expected_points": 5.16,
+        "is_captain": false,
+        "is_vice_captain": true,
+        "team_short": "LEE",
+        "opponent_short": "HUL",
+        "is_home": false
+      },
+      {
+        "name": "Solanke",
+        "position": "FWD",
+        "team": "Spurs",
+        "price": 5.8,
+        "expected_points": 4.96,
+        "is_captain": false,
+        "is_vice_captain": false,
+        "team_short": "TOT",
+        "opponent_short": "BHA",
+        "is_home": true
+      }
+    ],
+    "bench": [
+      {
+        "name": "Tzolakis",
+        "position": "GK",
+        "team": "Hull City",
+        "price": 4.7,
+        "expected_points": 4.43,
+        "team_short": "HUL",
+        "opponent_short": "LEE",
+        "is_home": true
+      },
+      {
+        "name": "Rogers",
+        "position": "MID",
+        "team": "Chelsea",
+        "price": 8.1,
+        "expected_points": 4.44,
+        "team_short": "CHE",
+        "opponent_short": "IPS",
+        "is_home": false
+      },
+      {
+        "name": "B.Fernandes",
+        "position": "MID",
+        "team": "Man Utd",
+        "price": 11.7,
+        "expected_points": 4.43,
+        "team_short": "MUN",
+        "opponent_short": "SUN",
+        "is_home": true
+      },
+      {
+        "name": "Groß",
+        "position": "MID",
+        "team": "Brighton",
+        "price": 6.4,
+        "expected_points": 4.26,
+        "team_short": "BHA",
+        "opponent_short": "TOT",
+        "is_home": false
+      }
+    ]
+  }
 }
