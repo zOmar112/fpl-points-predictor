@@ -240,11 +240,14 @@ class TestLedgerAndSiteExport(unittest.TestCase):
             written_empty = export_site_data(root)
             self.assertEqual(
                 set(written_empty.keys()),
-                {"next_gw.json", "top_picks.json", "accuracy.json", "playalong.json", "meta.json"},
+                {"next_gw.json", "top_picks.json", "accuracy.json", "playalong.json", "gw_results.json", "meta.json"},
             )
             ng_empty = json.loads(written_empty["next_gw.json"].read_text(encoding="utf-8"))
             self.assertFalse(ng_empty["has_data"])
             self.assertEqual(ng_empty["players"], [])
+            gwr_empty = json.loads(written_empty["gw_results.json"].read_text(encoding="utf-8"))
+            self.assertFalse(gwr_empty["has_data"])
+            self.assertEqual(gwr_empty["settled_gws"], [])
 
             # 2. Record GW18 ledger and export populated JSONs
             with redirect_stdout(io.StringIO()):
@@ -409,6 +412,171 @@ class TestLedgerAndSiteExport(unittest.TestCase):
             self.assertIs(pa_bench["DefThree"]["is_home"], True)
 
             # Privacy guard still passes across all exported JSON files
+            for fname, path in written.items():
+                raw_text = path.read_text(encoding="utf-8")
+                _assert_no_private_keys(json.loads(raw_text), path=fname)
+                for bad in FORBIDDEN_EXPORT_KEYS:
+                    self.assertNotIn(f'"{bad}"', raw_text.lower())
+
+    def test_export_gw_results_captain_autosub_optional_fields_and_privacy(self) -> None:
+        """Verify gw_results.json schema, captain 2x, autosub flags, missing optional fields, and privacy."""
+        with tempfile.TemporaryDirectory() as tmp, patch("requests.Session.get", side_effect=_forbid_network):
+            root = Path(tmp)
+            log_dir = root / "results" / "live_log"
+            log_dir.mkdir(parents=True, exist_ok=True)
+
+            # Build a small scored ledger CSV (no per-event stat cols, no live_cache fixtures)
+            scored_rows = [
+                {"element_id": 101, "player_key": "gk one", "player": "GkOne", "team": "ClubA", "position": "GK", "price": 5.0, "expected_points_total": 4.2, "expected_minutes": 90.0, "actual_points": 6.0, "actual_minutes": 90},
+                {"element_id": 102, "player_key": "gk two", "player": "GkTwo", "team": "ClubB", "position": "GK", "price": 4.5, "expected_points_total": 3.5, "expected_minutes": 90.0, "actual_points": 2.0, "actual_minutes": 90},
+                {"element_id": 201, "player_key": "def one", "player": "DefOne", "team": "ClubA", "position": "DEF", "price": 6.0, "expected_points_total": 5.0, "expected_minutes": 88.0, "actual_points": 0.0, "actual_minutes": 0},  # starter DNP -> auto_sub_out
+                {"element_id": 202, "player_key": "def two", "player": "DefTwo", "team": "ClubB", "position": "DEF", "price": 5.5, "expected_points_total": 4.4, "expected_minutes": 85.0, "actual_points": 2.0, "actual_minutes": 90},
+                {"element_id": 203, "player_key": "def three", "player": "DefThree", "team": "ClubC", "position": "DEF", "price": 5.0, "expected_points_total": 4.1, "expected_minutes": 85.0, "actual_points": 6.0, "actual_minutes": 90},
+                {"element_id": 204, "player_key": "def four", "player": "DefFour", "team": "ClubE", "position": "DEF", "price": 4.8, "expected_points_total": 3.9, "expected_minutes": 80.0, "actual_points": 8.0, "actual_minutes": 90},  # bench -> auto_sub_in
+                {"element_id": 205, "player_key": "def five", "player": "DefFive", "team": "ClubF", "position": "DEF", "price": 4.5, "expected_points_total": 3.1, "expected_minutes": 75.0, "actual_points": 1.0, "actual_minutes": 60},
+                {"element_id": 301, "player_key": "mid star", "player": "MidStar", "team": "ClubA", "position": "MID", "price": 10.5, "expected_points_total": 7.5, "expected_minutes": 90.0, "actual_points": 7.0, "actual_minutes": 90},  # captain -> 14 eff
+                {"element_id": 302, "player_key": "mid two", "player": "MidTwo", "team": "ClubB", "position": "MID", "price": 8.0, "expected_points_total": 5.9, "expected_minutes": 86.0, "actual_points": 3.0, "actual_minutes": 80},
+                {"element_id": 303, "player_key": "mid three", "player": "MidThree", "team": "ClubC", "position": "MID", "price": 7.0, "expected_points_total": 5.1, "expected_minutes": 82.0, "actual_points": 10.0, "actual_minutes": 90},
+                {"element_id": 304, "player_key": "mid four", "player": "MidFour", "team": "ClubE", "position": "MID", "price": 6.5, "expected_points_total": 4.6, "expected_minutes": 80.0, "actual_points": 10.0, "actual_minutes": 70},  # tie with MidThree broken by minutes!
+                {"element_id": 305, "player_key": "mid five", "player": "MidFive", "team": "ClubF", "position": "MID", "price": 5.0, "expected_points_total": 2.5, "expected_minutes": 60.0, "actual_points": 5.0, "actual_minutes": 90},
+                {"element_id": 401, "player_key": "fwd ace", "player": "FwdAce", "team": "ClubB", "position": "FWD", "price": 11.5, "expected_points_total": 6.8, "expected_minutes": 88.0, "actual_points": 2.0, "actual_minutes": 90},
+                {"element_id": 402, "player_key": "fwd two", "player": "FwdTwo", "team": "ClubC", "position": "FWD", "price": 8.5, "expected_points_total": 5.3, "expected_minutes": 84.0, "actual_points": 9.0, "actual_minutes": 85},
+                {"element_id": 403, "player_key": "fwd three", "player": "FwdThree", "team": "ClubE", "position": "FWD", "price": 6.0, "expected_points_total": 3.0, "expected_minutes": 65.0, "actual_points": 1.0, "actual_minutes": 20},
+            ]
+            pd.DataFrame(scored_rows).to_csv(log_dir / "ledger_scored_gw18.csv", index=False)
+
+            squad_dec = [
+                {
+                    "player_key": r["player_key"],
+                    "element_id": r["element_id"],
+                    "web_name": r["player"],
+                    "position": r["position"],
+                    "team": r["team"],
+                    "current_price_tenths": int(round(r["price"] * 10)),
+                    "expected_points": r["expected_points_total"],
+                }
+                for r in scored_rows
+            ]
+            orig_xi = [
+                "gk one", "def one", "def two", "def three",
+                "mid star", "mid two", "mid three", "mid four", "mid five",
+                "fwd ace", "fwd two",
+            ]
+            final_xi = [
+                "gk one", "def four", "def two", "def three",
+                "mid star", "mid two", "mid three", "mid four", "mid five",
+                "fwd ace", "fwd two",
+            ]
+            dec_payload = {
+                "gameweek": 18,
+                "timestamp_utc": "2026-12-29T13:00:00+00:00",
+                "deadline_time_utc": "2026-12-29T18:00:00Z",
+                "reason": "Hold",
+                "hit_cost": 4,
+                "expected_xi_points": 65.0,
+                "captain": "mid star",
+                "vice_captain": "fwd ace",
+                "transfers_out": [],
+                "transfers_in": [],
+                "squad": squad_dec,
+                "xi": orig_xi,
+                "bench_gk": "gk two",
+                "bench_outfield": ["def four", "def five", "fwd three"],
+            }
+            (log_dir / "decision_gw18.json").write_text(json.dumps(dec_payload), encoding="utf-8")
+
+            settle_payload = {
+                "gameweek": 18,
+                "agent": "model",
+                "gross_points": 78.0,
+                "hit_points": 4,
+                "net_points": 74.0,
+                "captain_id": "mid star",
+                "effective_captain": "mid star",
+                "vice_captain_used": False,
+                "captain_raw_points": 7.0,
+                "captain_doubled_points": 14.0,
+                "subs_in": ["def four"],
+                "subs_out": ["def one"],
+                "average_entry_score": 52.0,
+                "final_xi": final_xi,
+                "player_scores": [
+                    {
+                        "player_key": r["player_key"],
+                        "element_id": r["element_id"],
+                        "web_name": r["player"],
+                        "position": r["position"],
+                        "minutes": r["actual_minutes"],
+                        "points": r["actual_points"],
+                        "in_final_xi": r["player_key"] in set(final_xi),
+                        "is_effective_captain": r["player_key"] == "mid star",
+                    }
+                    for r in scored_rows
+                ],
+            }
+            (log_dir / "settle_gw18.json").write_text(json.dumps(settle_payload), encoding="utf-8")
+
+            # Also write a minimal settle_last5_gw18.json WITHOUT decision_last5_gw18.json to verify fallback & omission
+            settle_l5 = dict(settle_payload, agent="last5", hit_points=0, net_points=78.0)
+            (log_dir / "settle_last5_gw18.json").write_text(json.dumps(settle_l5), encoding="utf-8")
+
+            written = export_site_data(root)
+            gwr = json.loads(written["gw_results.json"].read_text(encoding="utf-8"))
+
+            self.assertTrue(gwr["has_data"])
+            self.assertEqual(gwr["settled_gws"], [18])
+            self.assertEqual(gwr["latest_gw"], 18)
+            gw18 = gwr["gameweeks"]["18"]
+            self.assertIn("paper_team", gw18)
+            self.assertIn("top_actual", gw18)
+            self.assertIn("top_predicted", gw18)
+
+            model_team = gw18["paper_team"]["model"]
+            self.assertEqual(model_team["totals"]["points_before_hits"], 78.0)
+            self.assertEqual(model_team["totals"]["hits"], 4)
+            self.assertEqual(model_team["totals"]["points_after_hits"], 74.0)
+            self.assertEqual(model_team["totals"]["captain_points"], 14.0)
+            self.assertEqual(len(model_team["players"]), 15)
+
+            by_name = {p["name"]: p for p in model_team["players"]}
+            # Captain doubled
+            self.assertTrue(by_name["MidStar"]["is_captain"])
+            self.assertEqual(by_name["MidStar"]["raw_points"], 7.0)
+            self.assertEqual(by_name["MidStar"]["effective_points"], 14.0)
+            self.assertEqual(by_name["MidStar"]["expected_points"], 7.5)
+            # Vice-captain marked
+            self.assertTrue(by_name["FwdAce"]["is_vice"])
+            # Starter with 0 mins -> auto_sub_out, 0 effective points
+            self.assertTrue(by_name["DefOne"]["auto_sub_out"])
+            self.assertFalse(by_name["DefOne"]["auto_sub_in"])
+            self.assertEqual(by_name["DefOne"]["role"], "XI")
+            self.assertEqual(by_name["DefOne"]["minutes"], 0)
+            self.assertEqual(by_name["DefOne"]["effective_points"], 0.0)
+            # Bench player subbed in -> auto_sub_in, full effective points
+            self.assertTrue(by_name["DefFour"]["auto_sub_in"])
+            self.assertEqual(by_name["DefFour"]["role"], "bench")
+            self.assertEqual(by_name["DefFour"]["effective_points"], 8.0)
+            # Unused bench player -> 0 effective points
+            self.assertEqual(by_name["GkTwo"]["role"], "bench")
+            self.assertEqual(by_name["GkTwo"]["effective_points"], 0.0)
+            # Missing optional fields omitted cleanly (no live_cache -> no team_short/opponent_short; no stat cols -> no stats)
+            self.assertNotIn("team_short", by_name["MidStar"])
+            self.assertNotIn("opponent_short", by_name["MidStar"])
+            self.assertNotIn("stats", by_name["MidStar"])
+
+            # Last5 without decision file did not fail, and omitted expected_points cleanly
+            l5_by_name = {p["name"]: p for p in gw18["paper_team"]["last5"]["players"]}
+            self.assertNotIn("expected_points", l5_by_name["MidStar"])
+
+            # top_actual tie-break: MidThree (10 pts, 90 min) ahead of MidFour (10 pts, 70 min), with model_rank populated
+            self.assertEqual(gw18["top_actual"][0]["name"], "MidThree")
+            self.assertEqual(gw18["top_actual"][1]["name"], "MidFour")
+            self.assertIn("model_rank", gw18["top_actual"][0])
+            # top_predicted #1 is MidStar (7.5 xP)
+            self.assertEqual(gw18["top_predicted"][0]["name"], "MidStar")
+            self.assertEqual(gw18["top_predicted"][0]["model_rank"], 1)
+
+            # Privacy guard across all exported JSONs
             for fname, path in written.items():
                 raw_text = path.read_text(encoding="utf-8")
                 _assert_no_private_keys(json.loads(raw_text), path=fname)

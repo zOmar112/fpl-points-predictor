@@ -18,8 +18,14 @@ if __package__ is None or __package__ == "":
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src import fpl_rules as rules
-from src.ledger import get_git_commit_short, ledger_summary_json_path
-from src.play_live import build_status_dataframe, is_player_available
+from src.ledger import get_git_commit_short, ledger_scored_csv_path, ledger_summary_json_path
+from src.play_live import (
+    AGENT_CHOICES,
+    build_status_dataframe,
+    decision_log_path,
+    is_player_available,
+    settle_log_path,
+)
 from src.predict import LIVE_SEASON
 
 MIN_EXPORT_XPTS = 0.5
@@ -454,6 +460,328 @@ def _build_playalong_payload(
     }
 
 
+EVENT_STAT_COLUMN_MAP: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("goals", ("goals_scored", "goals")),
+    ("assists", ("assists",)),
+    ("clean_sheets", ("clean_sheets", "clean_sheet")),
+    ("bonus", ("bonus",)),
+    ("saves", ("saves",)),
+    ("yellow_cards", ("yellow_cards",)),
+    ("red_cards", ("red_cards",)),
+    ("defensive_contribution", ("defensive_contribution",)),
+)
+
+
+def _extract_compact_stats(row: Mapping[str, Any] | None) -> dict[str, int] | None:
+    """Extract optional non-zero per-event stat breakdown if present on a scored ledger row."""
+    if not row:
+        return None
+    found_any_col = False
+    stats: dict[str, int] = {}
+    for out_key, candidates in EVENT_STAT_COLUMN_MAP:
+        for col in candidates:
+            if col in row and not pd.isna(row[col]):
+                found_any_col = True
+                val = int(round(float(row[col])))
+                if val != 0:
+                    stats[out_key] = val
+                break
+    return stats if found_any_col else None
+
+
+def _build_gw_results_payload(
+    root: Path,
+    fixture_ctx: Mapping[str, Any] | None = None,
+    generated_at: str | None = None,
+) -> dict[str, Any]:
+    """Build docs/data/gw_results.json from existing settle logs, decisions, and scored ledgers (no network)."""
+    ts = generated_at or datetime.now(timezone.utc).isoformat()
+    log_dir = root / "results" / "live_log"
+    if not log_dir.is_dir():
+        return {
+            "has_data": False,
+            "generated_at": ts,
+            "settled_gws": [],
+            "latest_gw": None,
+            "gameweeks": {},
+        }
+
+    # Discover all gameweeks with either a settle log or a scored ledger CSV.
+    gw_set: set[int] = set()
+    for p in log_dir.glob("settle_*gw*.json"):
+        m = re.match(r"^settle_(?:(?:last5|notransfers)_)?gw(\d+)\.json$", p.name)
+        if m:
+            gw_set.add(int(m.group(1)))
+    for p in log_dir.glob("ledger_scored_gw*.csv"):
+        m = re.match(r"^ledger_scored_gw(\d+)\.csv$", p.name)
+        if m:
+            gw_set.add(int(m.group(1)))
+
+    if not gw_set:
+        return {
+            "has_data": False,
+            "generated_at": ts,
+            "settled_gws": [],
+            "latest_gw": None,
+            "gameweeks": {},
+        }
+
+    settled_gws = sorted(gw_set)
+    pos_rank = {pos: idx for idx, pos in enumerate(rules.POSITION_ORDER)}
+    gameweeks_out: dict[str, Any] = {}
+
+    for gw in settled_gws:
+        scored_path = ledger_scored_csv_path(root, gw)
+        scored_df: pd.DataFrame | None = None
+        scored_by_eid: dict[int, dict[str, Any]] = {}
+        scored_by_key: dict[str, dict[str, Any]] = {}
+
+        if scored_path.is_file():
+            scored_df = pd.read_csv(scored_path)
+            if not scored_df.empty:
+                scored_df = scored_df.copy()
+                scored_df["actual_points"] = pd.to_numeric(scored_df["actual_points"], errors="coerce").fillna(0.0)
+                scored_df["actual_minutes"] = pd.to_numeric(scored_df["actual_minutes"], errors="coerce").fillna(0).astype(int)
+                scored_df["expected_points_total"] = pd.to_numeric(
+                    scored_df["expected_points_total"], errors="coerce"
+                ).fillna(0.0)
+                if "expected_minutes" in scored_df.columns:
+                    scored_df["expected_minutes"] = pd.to_numeric(
+                        scored_df["expected_minutes"], errors="coerce"
+                    ).fillna(0.0)
+                else:
+                    scored_df["expected_minutes"] = 0.0
+
+                # Rank 1 = highest predicted expected_points_total
+                pred_order = scored_df.sort_values(
+                    ["expected_points_total", "expected_minutes", "element_id"],
+                    ascending=[False, False, True],
+                ).reset_index(drop=True)
+                pred_order["model_rank"] = np.arange(1, len(pred_order) + 1, dtype=int)
+                scored_df = pred_order
+
+                for row in scored_df.to_dict("records"):
+                    eid = int(row["element_id"])
+                    scored_by_eid[eid] = row
+                    pk = str(row.get("player_key") or "").strip().lower()
+                    if pk:
+                        scored_by_key[pk] = row
+
+        # 1. Paper teams (model, last5, notransfers)
+        paper_team: dict[str, Any] = {}
+        for agent in AGENT_CHOICES:
+            s_path = settle_log_path(root, gw, agent=agent)
+            if not s_path.is_file():
+                continue
+            settle = json.loads(s_path.read_text(encoding="utf-8"))
+            d_path = decision_log_path(root, gw, agent=agent)
+            dec = json.loads(d_path.read_text(encoding="utf-8")) if d_path.is_file() else None
+
+            dec_sq_by_key: dict[str, dict[str, Any]] = {}
+            orig_xi_keys: list[str] = []
+            orig_bench_keys: list[str] = []
+            if dec:
+                dec_sq_by_key = {str(p["player_key"]): p for p in dec.get("squad", [])}
+                orig_xi_keys = [str(k) for k in dec.get("xi", [])]
+                if dec.get("bench_gk"):
+                    orig_bench_keys.append(str(dec["bench_gk"]))
+                orig_bench_keys.extend(str(k) for k in dec.get("bench_outfield", []))
+
+            orig_xi_set = set(orig_xi_keys)
+            bench_order_map = {k: idx for idx, k in enumerate(orig_bench_keys)}
+            final_xi_set = {str(k) for k in settle.get("final_xi", [])}
+            subs_in_set = {str(k) for k in settle.get("subs_in", [])}
+            subs_out_set = {str(k) for k in settle.get("subs_out", [])}
+
+            cap_key = str(dec["captain"]) if dec and dec.get("captain") else str(settle.get("captain_id") or "")
+            vice_key = str(dec["vice_captain"]) if dec and dec.get("vice_captain") else ""
+            eff_cap_key = str(settle.get("effective_captain") or cap_key)
+            if not vice_key and settle.get("vice_captain_used") and eff_cap_key:
+                vice_key = eff_cap_key
+
+            score_by_key = {str(ps["player_key"]): ps for ps in settle.get("player_scores", [])}
+            # Preserve all 15 squad members in XI-then-bench order when decision exists
+            ordered_keys: list[str] = []
+            if orig_xi_keys or orig_bench_keys:
+                ordered_keys = [*orig_xi_keys, *orig_bench_keys]
+                seen = set(ordered_keys)
+                for ps in settle.get("player_scores", []):
+                    k = str(ps["player_key"])
+                    if k not in seen:
+                        ordered_keys.append(k)
+                        seen.add(k)
+            else:
+                ordered_keys = [str(ps["player_key"]) for ps in settle.get("player_scores", [])]
+
+            players_out: list[dict[str, Any]] = []
+            for pk in ordered_keys:
+                ps = score_by_key.get(pk, {})
+                dp = dec_sq_by_key.get(pk, {})
+                eid_raw = ps.get("element_id", dp.get("element_id"))
+                eid = int(eid_raw) if eid_raw is not None else None
+                led = scored_by_eid.get(eid) if eid is not None else scored_by_key.get(pk.lower())
+
+                name = str(ps.get("web_name") or dp.get("web_name") or (led["player"] if led else pk))
+                position = str(ps.get("position") or dp.get("position") or (led["position"] if led else ""))
+                team = str(dp.get("team") or (led["team"] if led else "")).strip()
+
+                in_final_xi = bool(ps["in_final_xi"]) if "in_final_xi" in ps else (pk in final_xi_set)
+                role = "XI" if (pk in orig_xi_set if orig_xi_set else in_final_xi) else "bench"
+
+                minutes_val: int | None = None
+                if "minutes" in ps and ps["minutes"] is not None:
+                    minutes_val = int(ps["minutes"])
+                elif led is not None and "actual_minutes" in led:
+                    minutes_val = int(led["actual_minutes"])
+
+                raw_pts: float | None = None
+                if "points" in ps and ps["points"] is not None:
+                    raw_pts = float(ps["points"])
+                elif led is not None and "actual_points" in led:
+                    raw_pts = float(led["actual_points"])
+
+                is_captain = pk == cap_key
+                is_vice = pk == vice_key
+                is_eff_cap = bool(ps.get("is_effective_captain", pk == eff_cap_key))
+                auto_sub_in = pk in subs_in_set
+                auto_sub_out = pk in subs_out_set
+
+                eff_pts: float | None = None
+                if raw_pts is not None:
+                    if in_final_xi:
+                        eff_pts = round(raw_pts * 2.0, 1) if is_eff_cap else round(raw_pts, 1)
+                    else:
+                        eff_pts = 0.0
+
+                xp_val: float | None = None
+                if "expected_points" in dp and dp["expected_points"] is not None:
+                    xp_val = round(float(dp["expected_points"]), 2)
+                elif agent == "model" and led is not None and "expected_points_total" in led:
+                    xp_val = round(float(led["expected_points_total"]), 2)
+
+                entry: dict[str, Any] = {
+                    "name": name,
+                    "position": position,
+                    "role": role,
+                    "is_captain": is_captain,
+                    "is_vice": is_vice,
+                    "is_effective_captain": is_eff_cap,
+                    "auto_sub_in": auto_sub_in,
+                    "auto_sub_out": auto_sub_out,
+                    "in_final_xi": in_final_xi,
+                }
+                if team:
+                    entry["team"] = team
+                if role == "bench" and pk in bench_order_map:
+                    entry["bench_order"] = int(bench_order_map[pk])
+                if minutes_val is not None:
+                    entry["minutes"] = minutes_val
+                if raw_pts is not None:
+                    entry["raw_points"] = round(raw_pts, 1)
+                if eff_pts is not None:
+                    entry["effective_points"] = eff_pts
+                if xp_val is not None:
+                    entry["expected_points"] = xp_val
+
+                _enrich_player_fixture_fields(entry, gw=gw, fixture_ctx=fixture_ctx)
+
+                stats = _extract_compact_stats(led)
+                if stats is not None:
+                    entry["stats"] = stats
+
+                players_out.append(entry)
+
+            # Sort XI by position order and bench by bench_order
+            xi_rows = sorted(
+                [p for p in players_out if p["role"] == "XI"],
+                key=lambda p: (pos_rank.get(p["position"], 9), p["name"]),
+            )
+            bench_rows = sorted(
+                [p for p in players_out if p["role"] == "bench"],
+                key=lambda p: (p.get("bench_order", 99), pos_rank.get(p["position"], 9), p["name"]),
+            )
+            players_ordered = xi_rows + bench_rows
+
+            def_c = sum(1 for p in xi_rows if p["position"] == "DEF")
+            mid_c = sum(1 for p in xi_rows if p["position"] == "MID")
+            fwd_c = sum(1 for p in xi_rows if p["position"] == "FWD")
+
+            totals: dict[str, Any] = {
+                "points_before_hits": round(float(settle.get("gross_points", 0.0)), 1),
+                "hits": int(settle.get("hit_points", 0)),
+                "points_after_hits": round(float(settle.get("net_points", 0.0)), 1),
+                "captain_points": round(float(settle.get("captain_doubled_points", 0.0)), 1),
+                "captain_raw_points": round(float(settle.get("captain_raw_points", 0.0)), 1),
+                "vice_captain_used": bool(settle.get("vice_captain_used", False)),
+                "subs_count": len(subs_in_set),
+            }
+            avg_val = _clean_json_val(settle.get("average_entry_score"))
+            if avg_val is not None:
+                totals["average_entry_score"] = avg_val
+
+            paper_team[agent] = {
+                "formation": f"{def_c}-{mid_c}-{fwd_c}",
+                "totals": totals,
+                "players": players_ordered,
+            }
+
+        # 2. Top 15 actual scorers & top 15 model predicted from ledger_scored_gw<N>.csv
+        top_actual: list[dict[str, Any]] = []
+        top_predicted: list[dict[str, Any]] = []
+        if scored_df is not None and not scored_df.empty:
+            actual_sorted = scored_df.sort_values(
+                ["actual_points", "actual_minutes", "expected_points_total", "element_id"],
+                ascending=[False, False, False, True],
+            ).head(15)
+            for row in actual_sorted.to_dict("records"):
+                rec: dict[str, Any] = {
+                    "name": str(row["player"]),
+                    "team": str(row["team"]),
+                    "position": str(row["position"]),
+                    "price": round(float(row["price"]), 1),
+                    "actual_points": round(float(row["actual_points"]), 1),
+                    "minutes": int(row["actual_minutes"]),
+                    "expected_points": round(float(row["expected_points_total"]), 2),
+                    "model_rank": int(row["model_rank"]),
+                }
+                _enrich_player_fixture_fields(rec, gw=gw, fixture_ctx=fixture_ctx)
+                stats = _extract_compact_stats(row)
+                if stats is not None:
+                    rec["stats"] = stats
+                top_actual.append(rec)
+
+            for row in scored_df.head(15).to_dict("records"):
+                rec = {
+                    "name": str(row["player"]),
+                    "team": str(row["team"]),
+                    "position": str(row["position"]),
+                    "expected_points": round(float(row["expected_points_total"]), 2),
+                    "actual_points": round(float(row["actual_points"]), 1),
+                    "minutes": int(row["actual_minutes"]),
+                    "model_rank": int(row["model_rank"]),
+                }
+                _enrich_player_fixture_fields(rec, gw=gw, fixture_ctx=fixture_ctx)
+                stats = _extract_compact_stats(row)
+                if stats is not None:
+                    rec["stats"] = stats
+                top_predicted.append(rec)
+
+        gameweeks_out[str(gw)] = {
+            "gameweek": int(gw),
+            "paper_team": paper_team,
+            "top_actual": top_actual,
+            "top_predicted": top_predicted,
+        }
+
+    return {
+        "has_data": bool(settled_gws),
+        "generated_at": ts,
+        "settled_gws": settled_gws,
+        "latest_gw": settled_gws[-1] if settled_gws else None,
+        "gameweeks": gameweeks_out,
+    }
+
+
 def export_site_data(
     root: Path,
     docs_data_dir: Path | None = None,
@@ -583,7 +911,12 @@ def export_site_data(
     # 4. playalong.json (strictly paper team + shadows + FPL avg; never real entry_id)
     playalong_payload = _build_playalong_payload(root, fixture_ctx=fixture_ctx)
 
-    # 5. meta.json
+    # 5. gw_results.json (per-settled-GW player results, top actual vs top predicted)
+    gw_results_payload = _build_gw_results_payload(
+        root, fixture_ctx=fixture_ctx, generated_at=generated_at
+    )
+
+    # 6. meta.json
     meta_payload: dict[str, Any] = {
         "generated_at": generated_at,
         "repo_commit": repo_commit,
@@ -598,6 +931,7 @@ def export_site_data(
         "top_picks.json": top_picks_payload,
         "accuracy.json": accuracy_payload,
         "playalong.json": playalong_payload,
+        "gw_results.json": gw_results_payload,
         "meta.json": meta_payload,
     }
 

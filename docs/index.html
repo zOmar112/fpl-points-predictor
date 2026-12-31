@@ -179,6 +179,27 @@
             </table>
           </div>
         </div>
+
+        <div id="accuracy-leaders-card" class="card">
+          <div class="card-head">
+            <h2>Gameweek Top 15: Actual Scorers vs. Model Picks</h2>
+            <div class="inline-controls">
+              <label class="control-label" for="accuracy-gw-select">Gameweek</label>
+              <select id="accuracy-gw-select" aria-label="Select settled gameweek for top 15 comparison"></select>
+            </div>
+          </div>
+          <p id="accuracy-leaders-empty" class="muted hidden">No settled gameweeks yet.</p>
+          <div id="accuracy-leaders-grid" class="leaders-grid">
+            <div class="leader-panel">
+              <h3>Top 15 scorers (and what the model expected)</h3>
+              <ol id="top-actual-list" class="leader-list"></ol>
+            </div>
+            <div class="leader-panel">
+              <h3>Model&rsquo;s top 15 (and what they scored)</h3>
+              <ol id="top-predicted-list" class="leader-list"></ol>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -226,6 +247,47 @@
               </thead>
               <tbody id="playalong-tbody"></tbody>
             </table>
+          </div>
+        </div>
+
+        <div id="playalong-results-card" class="card">
+          <div class="card-head">
+            <h2 id="playalong-res-title">Settled Gameweek Lineup &amp; Points</h2>
+            <span id="playalong-res-meta" class="muted"></span>
+          </div>
+          <p id="playalong-results-empty" class="muted hidden">No settled gameweeks yet.</p>
+          <div id="playalong-results-body" class="hidden">
+            <div class="results-toolbar">
+              <div class="inline-controls">
+                <label class="control-label" for="playalong-gw-select">Gameweek</label>
+                <select id="playalong-gw-select" aria-label="Select settled gameweek"></select>
+              </div>
+              <div id="playalong-agent-toggle" class="agent-toggle" role="group" aria-label="Select paper team agent">
+                <button type="button" class="toggle-btn active" data-agent="model" aria-pressed="true">Model</button>
+                <button type="button" class="toggle-btn" data-agent="last5" aria-pressed="false">Last5 Shadow</button>
+                <button type="button" class="toggle-btn" data-agent="notransfers" aria-pressed="false">NoTransfers</button>
+              </div>
+            </div>
+            <div id="playalong-results-pitch" class="lineup-widget"></div>
+            <div class="table-wrap results-table-wrap">
+              <table id="playalong-results-table" class="data-table">
+                <thead>
+                  <tr>
+                    <th data-res-sort="name">Player</th>
+                    <th data-res-sort="position">Pos</th>
+                    <th data-res-sort="team_short">Team</th>
+                    <th data-res-sort="opponent">Opponent</th>
+                    <th data-res-sort="minutes" class="num">Min</th>
+                    <th data-res-sort="raw_points" class="num">Raw</th>
+                    <th data-res-sort="effective_points" class="num sort-desc">Eff</th>
+                    <th data-res-sort="expected_points" class="num">xP</th>
+                    <th data-res-sort="diff" class="num">Diff</th>
+                  </tr>
+                </thead>
+                <tbody id="playalong-results-tbody"></tbody>
+                <tfoot id="playalong-results-tfoot"></tfoot>
+              </table>
+            </div>
           </div>
         </div>
 

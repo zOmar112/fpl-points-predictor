@@ -6,6 +6,12 @@ const STATE = {
   sortDir: "desc",
   deadlineIso: null,
   charts: {},
+  gwResults: null,
+  selectedResultGw: null,
+  selectedResultAgent: "model",
+  resultSortKey: "effective_points",
+  resultSortDir: "desc",
+  selectedAccuracyGw: null,
 };
 
 // Original generic home-kit palette per Premier League 3-letter team code
@@ -245,49 +251,112 @@ function renderPitchLinesSvg() {
   `;
 }
 
-function renderPlayerTile(player, slotLabel = "") {
+function renderPlayerTile(player, slotLabel = "", options = {}) {
+  const mode = options.mode || "predict";
+  const isBenchTile = Boolean(options.isBench);
   const colors = getKitColors(player);
   const displayName = formatShortPlayerName(player.name);
   const fixtureText = formatPlayerFixture(player);
-  const ariaLabel = buildPlayerAriaLabel(player);
 
-  const capBadge = player.is_captain
+  const isCap = Boolean(player.is_captain);
+  const isVice = Boolean(player.is_vice_captain || player.is_vice);
+  const isEffCap = Boolean(player.is_effective_captain);
+
+  const capBadge = isCap
     ? '<span class="badge-cap" title="Captain" aria-hidden="true">C</span>'
-    : player.is_vice_captain
+    : isVice
     ? '<span class="badge-vc" title="Vice-Captain" aria-hidden="true">V</span>'
     : "";
 
-  const chanceVal =
-    player.chance_of_playing !== null && player.chance_of_playing !== undefined && player.chance_of_playing !== ""
-      ? Number(player.chance_of_playing)
-      : null;
-  const hasChanceWarning = chanceVal !== null && !Number.isNaN(chanceVal) && chanceVal < 100;
-  let availDot = "";
-  if (hasChanceWarning) {
-    const severeCls = chanceVal <= 25 ? " severe" : "";
-    const tip = player.news ? `${player.news} (${chanceVal}%)` : `Chance of playing: ${chanceVal}%`;
-    availDot = `<span class="avail-dot${severeCls}" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}"></span>`;
+  let leftBadge = "";
+  if (mode === "results") {
+    if (player.auto_sub_in) {
+      leftBadge = '<span class="sub-badge sub-in" title="Auto-subbed in" aria-label="Auto-subbed in">▲</span>';
+    } else if (player.auto_sub_out) {
+      leftBadge = '<span class="sub-badge sub-out" title="Auto-subbed out (0 min)" aria-label="Auto-subbed out">▼</span>';
+    }
+  } else {
+    const chanceVal =
+      player.chance_of_playing !== null && player.chance_of_playing !== undefined && player.chance_of_playing !== ""
+        ? Number(player.chance_of_playing)
+        : null;
+    const hasChanceWarning = chanceVal !== null && !Number.isNaN(chanceVal) && chanceVal < 100;
+    if (hasChanceWarning) {
+      const severeCls = chanceVal <= 25 ? " severe" : "";
+      const tip = player.news ? `${player.news} (${chanceVal}%)` : `Chance of playing: ${chanceVal}%`;
+      leftBadge = `<span class="avail-dot${severeCls}" title="${escapeHtml(tip)}" aria-label="${escapeHtml(tip)}"></span>`;
+    }
   }
 
   const slotHtml = slotLabel ? `<div class="bench-slot-label">${escapeHtml(slotLabel)}</div>` : "";
   const fixtureHtml = fixtureText ? `<div class="player-fixture">${escapeHtml(fixtureText)}</div>` : "";
+
+  let scoreHtml = "";
+  let ariaLabel = buildPlayerAriaLabel(player);
+  if (mode === "results") {
+    const mins = player.minutes !== undefined && player.minutes !== null ? Number(player.minutes) : null;
+    const rawPts = player.raw_points !== undefined && player.raw_points !== null ? Number(player.raw_points) : null;
+    const effPts = player.effective_points !== undefined && player.effective_points !== null ? Number(player.effective_points) : null;
+    const showDoubled = isEffCap && !isBenchTile && effPts !== null;
+    const displayPts = showDoubled ? effPts : rawPts;
+
+    let badgeCls = "pts-mid";
+    let badgeInner = "—";
+    if (mins === 0) {
+      badgeCls = "pts-dnp";
+      badgeInner = "DNP";
+    } else if (displayPts !== null) {
+      if (displayPts >= 6) badgeCls = "pts-high";
+      else if (displayPts <= 1) badgeCls = "pts-low";
+      else badgeCls = "pts-mid";
+      const ptsStr = Number.isInteger(displayPts) ? String(displayPts) : fmtNum(displayPts, 1);
+      badgeInner = showDoubled ? `${ptsStr}<span class="cap-mult">x2</span>` : ptsStr;
+    }
+    if (isBenchTile && !player.auto_sub_in) {
+      badgeCls += " pts-bench-muted";
+    }
+
+    const xpSubHtml =
+      player.expected_points !== undefined && player.expected_points !== null
+        ? `<div class="player-xp-sub">xP ${fmtNum(player.expected_points, 1)}</div>`
+        : "";
+    scoreHtml = `<div class="player-pts-badge ${badgeCls}">${badgeInner}</div>${xpSubHtml}`;
+
+    const posWord = POSITION_FULL_NAME[player.position] || String(player.position || "player").toLowerCase();
+    const ariaParts = [
+      player.name || "Unknown",
+      player.team || player.team_short || "Unknown team",
+      posWord,
+      mins === 0 ? "did not play" : displayPts !== null ? `${displayPts} points` : "points unavailable",
+    ];
+    if (player.expected_points !== undefined && player.expected_points !== null) {
+      ariaParts.push(`xP ${fmtNum(player.expected_points, 1)}`);
+    }
+    if (isCap) ariaParts.push("captain");
+    else if (isVice) ariaParts.push("vice-captain");
+    if (player.auto_sub_in) ariaParts.push("auto-subbed in");
+    if (player.auto_sub_out) ariaParts.push("auto-subbed out");
+    ariaLabel = ariaParts.join(", ");
+  } else {
+    scoreHtml = `<div class="player-xp-pill">${fmtNum(player.expected_points, 1)} xP</div>`;
+  }
 
   return `
     <div class="player-tile" role="group" aria-label="${escapeHtml(ariaLabel)}">
       ${slotHtml}
       <div class="shirt-wrap">
         ${renderShirtSvg(colors)}
-        ${availDot}
+        ${leftBadge}
         ${capBadge}
       </div>
       <div class="player-name-box" title="${escapeHtml(player.name)}">${escapeHtml(displayName)}</div>
       ${fixtureHtml}
-      <div class="player-xp-pill">${fmtNum(player.expected_points, 1)} xP</div>
+      ${scoreHtml}
     </div>
   `;
 }
 
-function renderLineupPitch(container, { players, bench = null, emptyMessage = "No valid XI available yet." }) {
+function renderLineupPitch(container, { players, bench = null, emptyMessage = "No valid XI available yet.", mode = "predict" }) {
   if (!container) return;
   const hasBench = Array.isArray(bench) && bench.length > 0;
   container.classList.toggle("has-bench", hasBench);
@@ -302,7 +371,7 @@ function renderLineupPitch(container, { players, bench = null, emptyMessage = "N
     .map((pos) => {
       const group = players.filter((p) => p.position === pos);
       if (!group.length) return "";
-      const tiles = group.map((p) => renderPlayerTile(p)).join("");
+      const tiles = group.map((p) => renderPlayerTile(p, "", { mode, isBench: false })).join("");
       return `<div class="pitch-row" data-row="${pos}">${tiles}</div>`;
     })
     .join("");
@@ -310,7 +379,12 @@ function renderLineupPitch(container, { players, bench = null, emptyMessage = "N
   let benchHtml = "";
   if (hasBench) {
     const benchTiles = bench
-      .map((p, idx) => renderPlayerTile(p, idx === 0 && p.position === "GK" ? "GK" : `Sub ${idx}`))
+      .map((p, idx) =>
+        renderPlayerTile(p, idx === 0 && p.position === "GK" ? "GK" : `Sub ${idx}`, {
+          mode,
+          isBench: true,
+        })
+      )
       .join("");
     benchHtml = `
       <div class="bench-strip" aria-label="Bench">
@@ -631,14 +705,15 @@ function renderAccuracy(accuracy) {
   }
 }
 
-function renderPlayAlong(pa) {
-  if (!pa || !pa.has_data) {
+function renderPlayAlong(pa, gwResults) {
+  const hasSettled = Boolean(gwResults && gwResults.has_data && gwResults.settled_gws?.length);
+  if ((!pa || !pa.has_data) && !hasSettled) {
     document.getElementById("playalong-empty").classList.remove("hidden");
     return;
   }
   document.getElementById("playalong-content").classList.remove("hidden");
 
-  if (pa.per_gw && pa.per_gw.length) {
+  if (pa && pa.per_gw && pa.per_gw.length) {
     document.getElementById("playalong-chart-card").classList.remove("hidden");
     document.getElementById("playalong-table-card").classList.remove("hidden");
     document.getElementById("playalong-ci").textContent = pa.ci_vs_last5
@@ -681,11 +756,16 @@ function renderPlayAlong(pa) {
     }
   }
 
-  const dec = pa.latest_decision;
-  if (dec) {
+  // Settled GW player results pitch + sortable breakdown table
+  setupPlayAlongResults(gwResults);
+
+  const dec = pa?.latest_decision;
+  const showUpcomingDecision =
+    Boolean(dec) && (!hasSettled || Number(dec.gameweek) > Number(gwResults.latest_gw));
+  if (showUpcomingDecision) {
     document.getElementById("playalong-decision-card").classList.remove("hidden");
     const formStr = dec.formation ? ` (${dec.formation})` : "";
-    document.getElementById("playalong-dec-title").textContent = `Latest Logged Decision — GW ${dec.gameweek}${formStr}`;
+    document.getElementById("playalong-dec-title").textContent = `Upcoming Logged Decision — GW ${dec.gameweek}${formStr}`;
     document.getElementById("playalong-dec-meta").textContent = `Logged ${fmtUtc(dec.timestamp_utc)} · Hit -${dec.hit_cost} · Projected XI+(C): ${fmtNum(dec.expected_xi_points)} xPts`;
     document.getElementById("playalong-dec-reason").textContent = dec.reason;
 
@@ -704,6 +784,251 @@ function renderPlayAlong(pa) {
       trBox.innerHTML = `<div class="transfer-box"><strong>Transfers:</strong> None (rolled free transfer)</div>`;
     }
   }
+}
+
+function renderPlayAlongResultsView() {
+  const gwResults = STATE.gwResults;
+  const gwKey = String(STATE.selectedResultGw);
+  const gwData = gwResults?.gameweeks?.[gwKey];
+  const agent = STATE.selectedResultAgent || "model";
+  const agentData = gwData?.paper_team?.[agent];
+
+  const titleEl = document.getElementById("playalong-res-title");
+  const metaEl = document.getElementById("playalong-res-meta");
+  const pitchEl = document.getElementById("playalong-results-pitch");
+  const tbody = document.getElementById("playalong-results-tbody");
+  const tfoot = document.getElementById("playalong-results-tfoot");
+
+  const agentLabels = { model: "Model", last5: "Last5 Shadow", notransfers: "NoTransfers Shadow" };
+  titleEl.textContent = `GW ${gwKey} Results — ${agentLabels[agent] || agent}`;
+
+  if (!agentData || !Array.isArray(agentData.players)) {
+    metaEl.textContent = "No settle data for this agent.";
+    renderLineupPitch(pitchEl, { players: [], bench: null, emptyMessage: "No settled data for this agent." });
+    tbody.innerHTML = "";
+    tfoot.innerHTML = "";
+    return;
+  }
+
+  const tot = agentData.totals || {};
+  const avgPart = tot.average_entry_score !== undefined && tot.average_entry_score !== null
+    ? ` · FPL Avg ${fmtNum(tot.average_entry_score, 0)}`
+    : "";
+  const hitPart = tot.hits ? ` (Gross ${fmtNum(tot.points_before_hits, 0)}, Hit -${tot.hits})` : "";
+  metaEl.textContent = `Formation ${agentData.formation || "—"} · Net ${fmtNum(tot.points_after_hits, 0)} pts${hitPart} · Cap ${fmtNum(tot.captain_points, 0)}${avgPart}`;
+
+  const xiPlayers = agentData.players.filter((p) => p.role === "XI");
+  const benchPlayers = agentData.players.filter((p) => p.role === "bench");
+  renderLineupPitch(pitchEl, {
+    players: xiPlayers,
+    bench: benchPlayers,
+    mode: "results",
+    emptyMessage: "No settled XI.",
+  });
+
+  // Sortable breakdown table
+  const rows = agentData.players.map((p) => {
+    const raw = p.raw_points !== undefined && p.raw_points !== null ? Number(p.raw_points) : null;
+    const eff = p.effective_points !== undefined && p.effective_points !== null ? Number(p.effective_points) : null;
+    const xp = p.expected_points !== undefined && p.expected_points !== null ? Number(p.expected_points) : null;
+    const diff = raw !== null && xp !== null ? raw - xp : null;
+    return {
+      ...p,
+      opponent: formatPlayerFixture(p) || "—",
+      _diff: diff,
+    };
+  });
+
+  const dir = STATE.resultSortDir === "asc" ? 1 : -1;
+  const sortKey = STATE.resultSortKey;
+  rows.sort((a, b) => {
+    const getVal = (r) => {
+      if (sortKey === "diff") return r._diff;
+      if (sortKey === "team_short") return r.team_short || r.team || "";
+      return r[sortKey];
+    };
+    const va = getVal(a);
+    const vb = getVal(b);
+    if (va === null || va === undefined) return 1;
+    if (vb === null || vb === undefined) return -1;
+    if (typeof va === "number" && typeof vb === "number") return (va - vb) * dir;
+    return String(va).localeCompare(String(vb)) * dir;
+  });
+
+  tbody.innerHTML = rows
+    .map((p) => {
+      const tags = [];
+      if (p.is_captain) tags.push('<span class="role-tag tag-cap">C</span>');
+      else if (p.is_vice) tags.push('<span class="role-tag">V</span>');
+      if (p.auto_sub_in) tags.push('<span class="role-tag tag-sub-in">▲ In</span>');
+      if (p.auto_sub_out) tags.push('<span class="role-tag tag-sub-out">▼ Out</span>');
+      if (p.role === "bench" && !p.auto_sub_in) tags.push('<span class="role-tag">Bench</span>');
+
+      const diffVal = p._diff;
+      const diffCls = diffVal === null ? "muted" : diffVal > 0.05 ? "diff-pos" : diffVal < -0.05 ? "diff-neg" : "";
+      const diffStr = diffVal === null ? "—" : `${diffVal >= 0 ? "+" : ""}${fmtNum(diffVal, 2)}`;
+
+      return `
+        <tr class="${p.role === "bench" && !p.auto_sub_in ? "row-bench" : ""}">
+          <td><strong>${escapeHtml(p.name)}</strong>${tags.join("")}</td>
+          <td>${escapeHtml(p.position || "—")}</td>
+          <td>${escapeHtml(p.team_short || p.team || "—")}</td>
+          <td>${escapeHtml(p.opponent)}</td>
+          <td class="num">${p.minutes !== undefined && p.minutes !== null ? p.minutes : "—"}</td>
+          <td class="num">${p.raw_points !== undefined && p.raw_points !== null ? fmtNum(p.raw_points, 0) : "—"}</td>
+          <td class="num"><strong>${p.effective_points !== undefined && p.effective_points !== null ? fmtNum(p.effective_points, 0) : "—"}</strong></td>
+          <td class="num">${p.expected_points !== undefined && p.expected_points !== null ? fmtNum(p.expected_points, 2) : "—"}</td>
+          <td class="num ${diffCls}">${diffStr}</td>
+        </tr>
+      `;
+    })
+    .join("");
+
+  tfoot.innerHTML = `
+    <tr>
+      <td colspan="5">Totals — Points before hits: ${fmtNum(tot.points_before_hits, 0)} · Hits: ${tot.hits ? `-${tot.hits}` : "0"} · Captain: ${fmtNum(tot.captain_points, 0)}</td>
+      <td class="num">${fmtNum(tot.points_before_hits, 0)}</td>
+      <td class="num">${fmtNum(tot.points_after_hits, 0)} net</td>
+      <td colspan="2" class="num">${tot.hits ? `-${tot.hits} hit` : "0 hits"}</td>
+    </tr>
+  `;
+}
+
+function setupPlayAlongResults(gwResults) {
+  const emptyEl = document.getElementById("playalong-results-empty");
+  const bodyEl = document.getElementById("playalong-results-body");
+  if (!gwResults || !gwResults.has_data || !gwResults.settled_gws?.length) {
+    emptyEl.classList.remove("hidden");
+    bodyEl.classList.add("hidden");
+    return;
+  }
+
+  emptyEl.classList.add("hidden");
+  bodyEl.classList.remove("hidden");
+  STATE.gwResults = gwResults;
+  STATE.selectedResultGw = gwResults.latest_gw;
+
+  const sel = document.getElementById("playalong-gw-select");
+  sel.innerHTML = [...gwResults.settled_gws]
+    .reverse()
+    .map((gw) => `<option value="${gw}">GW ${gw}</option>`)
+    .join("");
+  sel.value = String(STATE.selectedResultGw);
+  sel.addEventListener("change", () => {
+    STATE.selectedResultGw = Number(sel.value);
+    renderPlayAlongResultsView();
+  });
+
+  document.querySelectorAll("#playalong-agent-toggle .toggle-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      STATE.selectedResultAgent = btn.dataset.agent;
+      document.querySelectorAll("#playalong-agent-toggle .toggle-btn").forEach((b) => {
+        const active = b.dataset.agent === STATE.selectedResultAgent;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      renderPlayAlongResultsView();
+    });
+  });
+
+  document.querySelectorAll("#playalong-results-table th[data-res-sort]").forEach((th) => {
+    th.addEventListener("click", () => {
+      const k = th.dataset.resSort;
+      if (STATE.resultSortKey === k) {
+        STATE.resultSortDir = STATE.resultSortDir === "desc" ? "asc" : "desc";
+      } else {
+        STATE.resultSortKey = k;
+        STATE.resultSortDir = ["name", "position", "team_short", "opponent"].includes(k) ? "asc" : "desc";
+      }
+      document.querySelectorAll("#playalong-results-table th[data-res-sort]").forEach((h) => {
+        h.classList.remove("sort-asc", "sort-desc");
+      });
+      th.classList.add(STATE.resultSortDir === "asc" ? "sort-asc" : "sort-desc");
+      renderPlayAlongResultsView();
+    });
+  });
+
+  renderPlayAlongResultsView();
+}
+
+function renderAccuracyLeadersView() {
+  const gwResults = STATE.gwResults;
+  const emptyEl = document.getElementById("accuracy-leaders-empty");
+  const gridEl = document.getElementById("accuracy-leaders-grid");
+  const actualList = document.getElementById("top-actual-list");
+  const predList = document.getElementById("top-predicted-list");
+
+  const gwData = gwResults?.gameweeks?.[String(STATE.selectedAccuracyGw)];
+  const topActual = gwData?.top_actual || [];
+  const topPred = gwData?.top_predicted || [];
+
+  if (!topActual.length && !topPred.length) {
+    emptyEl.classList.remove("hidden");
+    gridEl.classList.add("hidden");
+    return;
+  }
+  emptyEl.classList.add("hidden");
+  gridEl.classList.remove("hidden");
+
+  const keyOf = (p) => `${p.name}|${p.team_short || p.team || ""}|${p.position || ""}`;
+  const predSet = new Set(topPred.map(keyOf));
+  const actualSet = new Set(topActual.map(keyOf));
+
+  actualList.innerHTML = topActual
+    .map((p) => {
+      const inBoth = predSet.has(keyOf(p));
+      const bothTag = inBoth ? '<span class="both-badge" title="Also in model top 15">★ Both</span>' : "";
+      const teamLabel = p.team_short || p.team || "";
+      const rankLabel = p.model_rank ? ` · #${p.model_rank}` : "";
+      return `
+        <li class="${inBoth ? "in-both" : ""}">
+          <span class="leader-main"><strong>${escapeHtml(p.name)}</strong> <span class="muted">(${escapeHtml(p.position)}, ${escapeHtml(teamLabel)}, £${fmtNum(p.price, 1)}m)</span>${bothTag}</span>
+          <span class="leader-metrics"><strong>${fmtNum(p.actual_points, 0)} pts</strong> <span class="muted">(${p.minutes}&prime; · xP ${fmtNum(p.expected_points, 1)}${rankLabel})</span></span>
+        </li>
+      `;
+    })
+    .join("");
+
+  predList.innerHTML = topPred
+    .map((p) => {
+      const inBoth = actualSet.has(keyOf(p));
+      const bothTag = inBoth ? '<span class="both-badge" title="Also in top 15 scorers">★ Both</span>' : "";
+      const teamLabel = p.team_short || p.team || "";
+      return `
+        <li class="${inBoth ? "in-both" : ""}">
+          <span class="leader-main"><strong>${escapeHtml(p.name)}</strong> <span class="muted">(${escapeHtml(p.position)}, ${escapeHtml(teamLabel)})</span>${bothTag}</span>
+          <span class="leader-metrics"><strong>xP ${fmtNum(p.expected_points, 2)}</strong> <span class="muted">→ ${fmtNum(p.actual_points, 0)} pts (${p.minutes}&prime;)</span></span>
+        </li>
+      `;
+    })
+    .join("");
+}
+
+function setupAccuracyLeaders(gwResults) {
+  const sel = document.getElementById("accuracy-gw-select");
+  const emptyEl = document.getElementById("accuracy-leaders-empty");
+  const gridEl = document.getElementById("accuracy-leaders-grid");
+  if (!sel || !emptyEl || !gridEl) return;
+
+  if (!gwResults || !gwResults.has_data || !gwResults.settled_gws?.length) {
+    emptyEl.classList.remove("hidden");
+    gridEl.classList.add("hidden");
+    sel.innerHTML = '<option value="">—</option>';
+    return;
+  }
+
+  STATE.gwResults = gwResults;
+  STATE.selectedAccuracyGw = gwResults.latest_gw;
+  sel.innerHTML = [...gwResults.settled_gws]
+    .reverse()
+    .map((gw) => `<option value="${gw}">GW ${gw}</option>`)
+    .join("");
+  sel.value = String(STATE.selectedAccuracyGw);
+  sel.addEventListener("change", () => {
+    STATE.selectedAccuracyGw = Number(sel.value);
+    renderAccuracyLeadersView();
+  });
+  renderAccuracyLeadersView();
 }
 
 function renderAboutBacktest(accuracy) {
@@ -827,19 +1152,21 @@ async function initDashboard() {
   if (!document.getElementById("tab-next-gw")) return;
 
   setupTabs();
-  const [meta, nextGw, topPicks, accuracy, playalong] = await Promise.all([
+  const [meta, nextGw, topPicks, accuracy, playalong, gwResults] = await Promise.all([
     fetchJsonSafe("data/meta.json"),
     fetchJsonSafe("data/next_gw.json"),
     fetchJsonSafe("data/top_picks.json"),
     fetchJsonSafe("data/accuracy.json"),
     fetchJsonSafe("data/playalong.json"),
+    fetchJsonSafe("data/gw_results.json"),
   ]);
 
   renderMeta(meta, nextGw);
   renderTopPicks(topPicks);
   setupNextGwControls(nextGw);
   renderAccuracy(accuracy);
-  renderPlayAlong(playalong);
+  setupAccuracyLeaders(gwResults);
+  renderPlayAlong(playalong, gwResults);
   renderAboutBacktest(accuracy);
 }
 

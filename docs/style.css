@@ -856,3 +856,352 @@ code {
   color: var(--muted);
   margin-top: 2px;
 }
+
+/* Per-GW Results Pitch Badges, Controls, Table, and Top-15 Comparison */
+.results-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.inline-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.control-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.inline-controls select {
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.agent-toggle {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.toggle-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.toggle-btn:hover {
+  color: var(--text);
+}
+
+.toggle-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .toggle-btn.active {
+    color: #0d1117;
+  }
+}
+
+/* Actual Points Badge on Results Pitch */
+.player-pts-badge {
+  margin-top: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 34px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.player-pts-badge.pts-high {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.player-pts-badge.pts-mid {
+  background: #334155;
+  color: #f8fafc;
+}
+
+.player-pts-badge.pts-low {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.player-pts-badge.pts-dnp {
+  background: #64748b;
+  color: #f1f5f9;
+  font-size: 0.7rem;
+  letter-spacing: 0.03em;
+}
+
+.player-pts-badge.pts-bench-muted {
+  opacity: 0.65;
+  background: var(--surface-alt);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+.cap-mult {
+  font-size: 0.65rem;
+  font-weight: 800;
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+.player-xp-sub {
+  margin-top: 2px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.68);
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+.bench-strip .player-xp-sub {
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+/* Auto-sub arrows on shirt top-left corner */
+.sub-badge {
+  position: absolute;
+  top: -3px;
+  left: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  z-index: 2;
+}
+
+.sub-badge.sub-in {
+  background: #22c55e;
+  color: #052e16;
+  border: 1.5px solid #ffffff;
+}
+
+.sub-badge.sub-out {
+  background: #ef4444;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+}
+
+.results-table-wrap {
+  margin-top: 14px;
+}
+
+.data-table tr.row-bench td {
+  color: var(--muted);
+}
+
+.data-table tfoot tr td {
+  background: var(--surface-alt);
+  font-weight: 700;
+  border-top: 2px solid var(--border);
+}
+
+.diff-pos {
+  color: #16a34a;
+  font-weight: 700;
+}
+
+.diff-neg {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+@media (prefers-color-scheme: dark) {
+  .diff-pos {
+    color: #4ade80;
+  }
+  .diff-neg {
+    color: #f87171;
+  }
+}
+
+.role-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 4px;
+  margin-left: 4px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.role-tag.tag-cap {
+  background: var(--cap-bg);
+  color: var(--cap-text);
+  border-color: #ca8a04;
+}
+
+.role-tag.tag-sub-in {
+  background: #dcfce7;
+  color: #166534;
+  border-color: #86efac;
+}
+
+.role-tag.tag-sub-out {
+  background: #fee2e2;
+  color: #991b1b;
+  border-color: #fca5a5;
+}
+
+/* Live Accuracy side-by-side Top 15 lists */
+.leaders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 760px) {
+  .leaders-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.leader-panel {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+
+.leader-panel h3 {
+  margin: 0 0 10px;
+  font-size: 0.94rem;
+  color: var(--accent);
+}
+
+.leader-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.84rem;
+}
+
+.leader-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 4px;
+  border-bottom: 1px solid var(--border);
+}
+
+.leader-list li:last-child {
+  border-bottom: none;
+}
+
+.leader-list li.in-both {
+  background: var(--accent-soft);
+  border-radius: 5px;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+
+.leader-main {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leader-metrics {
+  flex-shrink: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.both-badge {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+@media (prefers-color-scheme: dark) {
+  .both-badge {
+    color: #0d1117;
+  }
+}
+
+@media (max-width: 600px) {
+  .player-pts-badge {
+    font-size: 0.7rem;
+    padding: 1.5px 5px;
+    min-width: 26px;
+  }
+
+  .player-xp-sub {
+    font-size: 0.56rem;
+    padding: 1px 4px;
+  }
+
+  .sub-badge {
+    width: 14px;
+    height: 14px;
+    font-size: 0.54rem;
+    top: -2px;
+    left: -4px;
+  }
+
+  .leader-list {
+    font-size: 0.78rem;
+  }
+
+  .leader-list li {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
