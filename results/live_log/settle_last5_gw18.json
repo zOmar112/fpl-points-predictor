@@ -1,0 +1,190 @@
+{
+  "gameweek": 18,
+  "settled_at_utc": "2026-12-31T17:58:33.372197+00:00",
+  "gross_points": 42.0,
+  "hit_points": 0,
+  "net_points": 42.0,
+  "cum_points": 42.0,
+  "captain_id": "erling haaland",
+  "effective_captain": "erling haaland",
+  "vice_captain_used": false,
+  "captain_raw_points": 2.0,
+  "captain_doubled_points": 4.0,
+  "transfers_in": [],
+  "transfers_out": [],
+  "n_transfers": 0,
+  "subs_in": [],
+  "subs_out": [],
+  "average_entry_score": 56.0,
+  "bank_tenths": 8,
+  "squad_selling_value_tenths": 1000,
+  "squad_market_value_tenths": 1006,
+  "season": "2026-27",
+  "agent": "last5",
+  "decision_file": "results/live_log/decision_last5_gw18.json",
+  "final_xi": [
+    "bart verbruggen",
+    "maxim de cuyper",
+    "trai hume",
+    "luke o'nien",
+    "bruno borges fernandes",
+    "harvey barnes",
+    "alysson edward franco da rocha dos santos",
+    "diego gomez amarilla",
+    "johan manzambi",
+    "erling haaland",
+    "nicolas jackson"
+  ],
+  "player_scores": [
+    {
+      "player_key": "bart verbruggen",
+      "element_id": 109,
+      "web_name": "Verbruggen",
+      "position": "GK",
+      "minutes": 90,
+      "points": 2.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "konstantinos tzolakis",
+      "element_id": 572,
+      "web_name": "Tzolakis",
+      "position": "GK",
+      "minutes": 90,
+      "points": 0.0,
+      "in_final_xi": false,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "maxim de cuyper",
+      "element_id": 115,
+      "web_name": "De Cuyper",
+      "position": "DEF",
+      "minutes": 67,
+      "points": 2.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "trai hume",
+      "element_id": 534,
+      "web_name": "Hume",
+      "position": "DEF",
+      "minutes": 90,
+      "points": 1.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "luke o'nien",
+      "element_id": 539,
+      "web_name": "O'Nien",
+      "position": "DEF",
+      "minutes": 90,
+      "points": 0.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "nordi mukiele",
+      "element_id": 533,
+      "web_name": "Mukiele",
+      "position": "DEF",
+      "minutes": 90,
+      "points": 1.0,
+      "in_final_xi": false,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "james hill",
+      "element_id": 60,
+      "web_name": "Hill",
+      "position": "DEF",
+      "minutes": 44,
+      "points": 0.0,
+      "in_final_xi": false,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "bruno borges fernandes",
+      "element_id": 426,
+      "web_name": "B.Fernandes",
+      "position": "MID",
+      "minutes": 90,
+      "points": 8.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "harvey barnes",
+      "element_id": 453,
+      "web_name": "Barnes",
+      "position": "MID",
+      "minutes": 90,
+      "points": 15.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "alysson edward franco da rocha dos santos",
+      "element_id": 52,
+      "web_name": "Alysson",
+      "position": "MID",
+      "minutes": 29,
+      "points": 1.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "diego gomez amarilla",
+      "element_id": 127,
+      "web_name": "Gomez",
+      "position": "MID",
+      "minutes": 76,
+      "points": 3.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "johan manzambi",
+      "element_id": 53,
+      "web_name": "Manzambi",
+      "position": "MID",
+      "minutes": 80,
+      "points": 4.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "erling haaland",
+      "element_id": 411,
+      "web_name": "Haaland",
+      "position": "FWD",
+      "minutes": 90,
+      "points": 2.0,
+      "in_final_xi": true,
+      "is_effective_captain": true
+    },
+    {
+      "player_key": "nicolas jackson",
+      "element_id": 166,
+      "web_name": "N.Jackson",
+      "position": "FWD",
+      "minutes": 80,
+      "points": 2.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "dominic calvert-lewin",
+      "element_id": 346,
+      "web_name": "Calvert-Lewin",
+      "position": "FWD",
+      "minutes": 66,
+      "points": 6.0,
+      "in_final_xi": false,
+      "is_effective_captain": false
+    }
+  ]
+}

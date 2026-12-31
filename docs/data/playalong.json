@@ -1,8 +1,25 @@
 {
   "has_data": true,
   "is_paper_team": true,
-  "n_settled_gws": 0,
-  "per_gw": [],
+  "n_settled_gws": 1,
+  "per_gw": [
+    {
+      "gw": 18,
+      "model_pts": 64.0,
+      "model_cum": 64.0,
+      "model_hits": 0,
+      "model_cap": 10.0,
+      "last5_pts": 42.0,
+      "last5_cum": 42.0,
+      "last5_hits": 0,
+      "last5_cap": 4.0,
+      "notr_pts": 64.0,
+      "notr_cum": 64.0,
+      "notr_cap": 10.0,
+      "fpl_avg": 56.0,
+      "fpl_avg_cum": 56.0
+    }
+  ],
   "ci_vs_last5": null,
   "latest_decision": {
     "gameweek": 18,

@@ -22,17 +22,7 @@
       "position": "GK",
       "team": "Hull City",
       "purchase_price_tenths": 47,
-      "current_price_tenths": 47
-    },
-    {
-      "player_key": "james hill",
-      "element_id": 60,
-      "web_name": "Hill",
-      "player_name": "James Hill",
-      "position": "DEF",
-      "team": "Bournemouth",
-      "purchase_price_tenths": 60,
-      "current_price_tenths": 60
+      "current_price_tenths": 48
     },
     {
       "player_key": "maxim de cuyper",
@@ -42,17 +32,7 @@
       "position": "DEF",
       "team": "Brighton",
       "purchase_price_tenths": 58,
-      "current_price_tenths": 58
-    },
-    {
-      "player_key": "nordi mukiele",
-      "element_id": 533,
-      "web_name": "Mukiele",
-      "player_name": "Nordi Mukiele",
-      "position": "DEF",
-      "team": "Sunderland",
-      "purchase_price_tenths": 53,
-      "current_price_tenths": 53
+      "current_price_tenths": 59
     },
     {
       "player_key": "trai hume",
@@ -75,6 +55,26 @@
       "current_price_tenths": 39
     },
     {
+      "player_key": "nordi mukiele",
+      "element_id": 533,
+      "web_name": "Mukiele",
+      "player_name": "Nordi Mukiele",
+      "position": "DEF",
+      "team": "Sunderland",
+      "purchase_price_tenths": 53,
+      "current_price_tenths": 53
+    },
+    {
+      "player_key": "james hill",
+      "element_id": 60,
+      "web_name": "Hill",
+      "player_name": "James Hill",
+      "position": "DEF",
+      "team": "Bournemouth",
+      "purchase_price_tenths": 60,
+      "current_price_tenths": 60
+    },
+    {
       "player_key": "bruno borges fernandes",
       "element_id": 426,
       "web_name": "B.Fernandes",
@@ -82,7 +82,7 @@
       "position": "MID",
       "team": "Man Utd",
       "purchase_price_tenths": 117,
-      "current_price_tenths": 117
+      "current_price_tenths": 118
     },
     {
       "player_key": "harvey barnes",
@@ -92,17 +92,7 @@
       "position": "MID",
       "team": "Newcastle",
       "purchase_price_tenths": 67,
-      "current_price_tenths": 67
-    },
-    {
-      "player_key": "johan manzambi",
-      "element_id": 53,
-      "web_name": "Manzambi",
-      "player_name": "Johan Manzambi",
-      "position": "MID",
-      "team": "Aston Villa",
-      "purchase_price_tenths": 63,
-      "current_price_tenths": 63
+      "current_price_tenths": 68
     },
     {
       "player_key": "alysson edward franco da rocha dos santos",
@@ -123,6 +113,16 @@
       "team": "Brighton",
       "purchase_price_tenths": 51,
       "current_price_tenths": 51
+    },
+    {
+      "player_key": "johan manzambi",
+      "element_id": 53,
+      "web_name": "Manzambi",
+      "player_name": "Johan Manzambi",
+      "position": "MID",
+      "team": "Aston Villa",
+      "purchase_price_tenths": 63,
+      "current_price_tenths": 64
     },
     {
       "player_key": "erling haaland",
@@ -152,13 +152,36 @@
       "position": "FWD",
       "team": "Leeds",
       "purchase_price_tenths": 65,
-      "current_price_tenths": 65
+      "current_price_tenths": 66
     }
   ],
   "bank_tenths": 8,
-  "free_transfers": 0,
-  "total_points": 0.0,
+  "free_transfers": 1,
+  "total_points": 42.0,
   "total_hits_count": 0,
   "total_hits_points": 0,
-  "history": []
+  "history": [
+    {
+      "gameweek": 18,
+      "settled_at_utc": "2026-12-31T17:58:33.372197+00:00",
+      "gross_points": 42.0,
+      "hit_points": 0,
+      "net_points": 42.0,
+      "cum_points": 42.0,
+      "captain_id": "erling haaland",
+      "effective_captain": "erling haaland",
+      "vice_captain_used": false,
+      "captain_raw_points": 2.0,
+      "captain_doubled_points": 4.0,
+      "transfers_in": [],
+      "transfers_out": [],
+      "n_transfers": 0,
+      "subs_in": [],
+      "subs_out": [],
+      "average_entry_score": 56.0,
+      "bank_tenths": 8,
+      "squad_selling_value_tenths": 1000,
+      "squad_market_value_tenths": 1006
+    }
+  ]
 }

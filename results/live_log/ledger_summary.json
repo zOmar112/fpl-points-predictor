@@ -1,0 +1,38 @@
+{
+  "has_data": true,
+  "generated_at_utc": "2026-12-31T17:58:39.355526+00:00",
+  "n_gws": 1,
+  "n_active_rows": 307,
+  "per_gw": [
+    {
+      "gw": 18,
+      "n_active": 307,
+      "model_rmse": 3.2417,
+      "baseline_rmse": 3.4332,
+      "model_mae": 2.1826,
+      "baseline_mae": 2.3824,
+      "model_spearman": 0.2694,
+      "baseline_spearman": 0.2135,
+      "model_precision_at_10": 0.5,
+      "baseline_precision_at_10": 0.2,
+      "model_top15_mean_actual": 4.6,
+      "baseline_top15_mean_actual": 3.7333
+    }
+  ],
+  "cumulative": {
+    "n_gws": 1,
+    "n_active_rows": 307,
+    "model_rmse": 3.2417,
+    "baseline_rmse": 3.4332,
+    "model_mae": 2.1826,
+    "baseline_mae": 2.3824,
+    "model_mean_gw_spearman": 0.2694,
+    "baseline_mean_gw_spearman": 0.2135,
+    "model_precision_at_10": 0.5,
+    "baseline_precision_at_10": 0.2,
+    "model_top15_mean_actual": 4.6,
+    "baseline_top15_mean_actual": 3.7333
+  },
+  "bootstrap_ci": null,
+  "status_message": "not enough gameweeks yet"
+}

@@ -5,16 +5,6 @@
   "created_at_utc": "2026-12-29T12:47:52.882211+00:00",
   "squad": [
     {
-      "player_key": "konstantinos tzolakis",
-      "element_id": 572,
-      "web_name": "Tzolakis",
-      "player_name": "Konstantinos Tzolakis",
-      "position": "GK",
-      "team": "Hull City",
-      "purchase_price_tenths": 47,
-      "current_price_tenths": 47
-    },
-    {
       "player_key": "antonin kinsky",
       "element_id": 496,
       "web_name": "Kinsky",
@@ -25,14 +15,24 @@
       "current_price_tenths": 45
     },
     {
-      "player_key": "maxim de cuyper",
-      "element_id": 115,
-      "web_name": "De Cuyper",
-      "player_name": "Maxim De Cuyper",
+      "player_key": "konstantinos tzolakis",
+      "element_id": 572,
+      "web_name": "Tzolakis",
+      "player_name": "Konstantinos Tzolakis",
+      "position": "GK",
+      "team": "Hull City",
+      "purchase_price_tenths": 47,
+      "current_price_tenths": 48
+    },
+    {
+      "player_key": "nico elvedi",
+      "element_id": 598,
+      "web_name": "Elvedi",
+      "player_name": "Nico Elvedi",
       "position": "DEF",
-      "team": "Brighton",
-      "purchase_price_tenths": 58,
-      "current_price_tenths": 58
+      "team": "Leeds",
+      "purchase_price_tenths": 45,
+      "current_price_tenths": 45
     },
     {
       "player_key": "jayden bogle",
@@ -55,16 +55,6 @@
       "current_price_tenths": 49
     },
     {
-      "player_key": "nico elvedi",
-      "element_id": 598,
-      "web_name": "Elvedi",
-      "player_name": "Nico Elvedi",
-      "position": "DEF",
-      "team": "Leeds",
-      "purchase_price_tenths": 45,
-      "current_price_tenths": 45
-    },
-    {
       "player_key": "semi ajayi",
       "element_id": 279,
       "web_name": "Ajayi",
@@ -75,14 +65,34 @@
       "current_price_tenths": 42
     },
     {
-      "player_key": "bruno borges fernandes",
-      "element_id": 426,
-      "web_name": "B.Fernandes",
-      "player_name": "Bruno Borges Fernandes",
+      "player_key": "maxim de cuyper",
+      "element_id": 115,
+      "web_name": "De Cuyper",
+      "player_name": "Maxim De Cuyper",
+      "position": "DEF",
+      "team": "Brighton",
+      "purchase_price_tenths": 58,
+      "current_price_tenths": 59
+    },
+    {
+      "player_key": "harvey barnes",
+      "element_id": 453,
+      "web_name": "Barnes",
+      "player_name": "Harvey Barnes",
       "position": "MID",
-      "team": "Man Utd",
-      "purchase_price_tenths": 117,
-      "current_price_tenths": 117
+      "team": "Newcastle",
+      "purchase_price_tenths": 67,
+      "current_price_tenths": 68
+    },
+    {
+      "player_key": "johan manzambi",
+      "element_id": 53,
+      "web_name": "Manzambi",
+      "player_name": "Johan Manzambi",
+      "position": "MID",
+      "team": "Aston Villa",
+      "purchase_price_tenths": 63,
+      "current_price_tenths": 64
     },
     {
       "player_key": "morgan rogers",
@@ -95,14 +105,14 @@
       "current_price_tenths": 81
     },
     {
-      "player_key": "harvey barnes",
-      "element_id": 453,
-      "web_name": "Barnes",
-      "player_name": "Harvey Barnes",
+      "player_key": "bruno borges fernandes",
+      "element_id": 426,
+      "web_name": "B.Fernandes",
+      "player_name": "Bruno Borges Fernandes",
       "position": "MID",
-      "team": "Newcastle",
-      "purchase_price_tenths": 67,
-      "current_price_tenths": 67
+      "team": "Man Utd",
+      "purchase_price_tenths": 117,
+      "current_price_tenths": 118
     },
     {
       "player_key": "pascal gross",
@@ -115,16 +125,6 @@
       "current_price_tenths": 64
     },
     {
-      "player_key": "johan manzambi",
-      "element_id": 53,
-      "web_name": "Manzambi",
-      "player_name": "Johan Manzambi",
-      "position": "MID",
-      "team": "Aston Villa",
-      "purchase_price_tenths": 63,
-      "current_price_tenths": 63
-    },
-    {
       "player_key": "kai havertz",
       "element_id": 26,
       "web_name": "Havertz",
@@ -132,7 +132,7 @@
       "position": "FWD",
       "team": "Arsenal",
       "purchase_price_tenths": 75,
-      "current_price_tenths": 75
+      "current_price_tenths": 76
     },
     {
       "player_key": "dominic calvert-lewin",
@@ -142,7 +142,7 @@
       "position": "FWD",
       "team": "Leeds",
       "purchase_price_tenths": 65,
-      "current_price_tenths": 65
+      "current_price_tenths": 66
     },
     {
       "player_key": "dominic solanke",
@@ -156,9 +156,32 @@
     }
   ],
   "bank_tenths": 75,
-  "free_transfers": 0,
-  "total_points": 0.0,
+  "free_transfers": 1,
+  "total_points": 64.0,
   "total_hits_count": 0,
   "total_hits_points": 0,
-  "history": []
+  "history": [
+    {
+      "gameweek": 18,
+      "settled_at_utc": "2026-12-31T17:58:31.035232+00:00",
+      "gross_points": 64.0,
+      "hit_points": 0,
+      "net_points": 64.0,
+      "cum_points": 64.0,
+      "captain_id": "kai havertz",
+      "effective_captain": "kai havertz",
+      "vice_captain_used": false,
+      "captain_raw_points": 5.0,
+      "captain_doubled_points": 10.0,
+      "transfers_in": [],
+      "transfers_out": [],
+      "n_transfers": 0,
+      "subs_in": [],
+      "subs_out": [],
+      "average_entry_score": 56.0,
+      "bank_tenths": 75,
+      "squad_selling_value_tenths": 1000,
+      "squad_market_value_tenths": 1007
+    }
+  ]
 }

@@ -1,0 +1,190 @@
+{
+  "gameweek": 18,
+  "settled_at_utc": "2026-12-31T17:58:35.720726+00:00",
+  "gross_points": 64.0,
+  "hit_points": 0,
+  "net_points": 64.0,
+  "cum_points": 64.0,
+  "captain_id": "kai havertz",
+  "effective_captain": "kai havertz",
+  "vice_captain_used": false,
+  "captain_raw_points": 5.0,
+  "captain_doubled_points": 10.0,
+  "transfers_in": [],
+  "transfers_out": [],
+  "n_transfers": 0,
+  "subs_in": [],
+  "subs_out": [],
+  "average_entry_score": 56.0,
+  "bank_tenths": 75,
+  "squad_selling_value_tenths": 1000,
+  "squad_market_value_tenths": 1007,
+  "season": "2026-27",
+  "agent": "notransfers",
+  "decision_file": "results/live_log/decision_notransfers_gw18.json",
+  "final_xi": [
+    "antonin kinsky",
+    "nico elvedi",
+    "jayden bogle",
+    "sepp van den berg",
+    "semi ajayi",
+    "maxim de cuyper",
+    "harvey barnes",
+    "johan manzambi",
+    "kai havertz",
+    "dominic calvert-lewin",
+    "dominic solanke"
+  ],
+  "player_scores": [
+    {
+      "player_key": "antonin kinsky",
+      "element_id": 496,
+      "web_name": "Kinsky",
+      "position": "GK",
+      "minutes": 90,
+      "points": 3.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "konstantinos tzolakis",
+      "element_id": 572,
+      "web_name": "Tzolakis",
+      "position": "GK",
+      "minutes": 90,
+      "points": 0.0,
+      "in_final_xi": false,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "nico elvedi",
+      "element_id": 598,
+      "web_name": "Elvedi",
+      "position": "DEF",
+      "minutes": 78,
+      "points": 14.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "jayden bogle",
+      "element_id": 330,
+      "web_name": "Bogle",
+      "position": "DEF",
+      "minutes": 90,
+      "points": 6.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "sepp van den berg",
+      "element_id": 85,
+      "web_name": "Van den Berg",
+      "position": "DEF",
+      "minutes": 90,
+      "points": 4.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "semi ajayi",
+      "element_id": 279,
+      "web_name": "Ajayi",
+      "position": "DEF",
+      "minutes": 90,
+      "points": -1.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "maxim de cuyper",
+      "element_id": 115,
+      "web_name": "De Cuyper",
+      "position": "DEF",
+      "minutes": 67,
+      "points": 2.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "harvey barnes",
+      "element_id": 453,
+      "web_name": "Barnes",
+      "position": "MID",
+      "minutes": 90,
+      "points": 15.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "johan manzambi",
+      "element_id": 53,
+      "web_name": "Manzambi",
+      "position": "MID",
+      "minutes": 80,
+      "points": 4.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "morgan rogers",
+      "element_id": 40,
+      "web_name": "Rogers",
+      "position": "MID",
+      "minutes": 90,
+      "points": 16.0,
+      "in_final_xi": false,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "bruno borges fernandes",
+      "element_id": 426,
+      "web_name": "B.Fernandes",
+      "position": "MID",
+      "minutes": 90,
+      "points": 8.0,
+      "in_final_xi": false,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "pascal gross",
+      "element_id": 124,
+      "web_name": "Groß",
+      "position": "MID",
+      "minutes": 90,
+      "points": 5.0,
+      "in_final_xi": false,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "kai havertz",
+      "element_id": 26,
+      "web_name": "Havertz",
+      "position": "FWD",
+      "minutes": 76,
+      "points": 5.0,
+      "in_final_xi": true,
+      "is_effective_captain": true
+    },
+    {
+      "player_key": "dominic calvert-lewin",
+      "element_id": 346,
+      "web_name": "Calvert-Lewin",
+      "position": "FWD",
+      "minutes": 66,
+      "points": 6.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    },
+    {
+      "player_key": "dominic solanke",
+      "element_id": 526,
+      "web_name": "Solanke",
+      "position": "FWD",
+      "minutes": 18,
+      "points": 1.0,
+      "in_final_xi": true,
+      "is_effective_captain": false
+    }
+  ]
+}
