@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-31T20:59:22.167698+00:00",
-  "repo_commit": "d2449d0",
-  "data_cutoff": 17,
-  "target_gw": 18,
+  "generated_at": "2027-01-01T12:36:31.009858+00:00",
+  "repo_commit": "354dd0f",
+  "data_cutoff": 18,
+  "target_gw": 19,
   "season": "2026-27",
   "dry_run": false
 }
